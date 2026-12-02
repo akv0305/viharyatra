@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --color-sand: #f7f4ee;
+  --color-stone: #efece4;
+  --color-stone-border: #ded8ca;
+  --color-forest: #1e3f32;
+  --color-pine: #3a4d44;
+  --color-terracotta: #c97a2b;
+  --color-terracotta-dark: #b3681e;
+
+  --font-serif: "Cormorant Garamond", "Lora", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+:root {
+  --vy-bg: #f7f4ee;
+  --vy-surface: #efece4;
+  --vy-border: #ded8ca;
+  --vy-heading: #1e3f32;
+  --vy-body: #3a4d44;
+  --vy-accent: #c97a2b;
+  --vy-accent-hover: #b3681e;
+}
+
+@layer base {
+  html {
+    font-size: 17px;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (min-width: 768px) {
+    html {
+      font-size: 18px;
+    }
+  }
+  body {
+    background-color: var(--vy-bg);
+    color: var(--vy-body);
+    font-family: var(--font-sans);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    color: var(--vy-heading);
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--vy-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    * {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+@layer components {
+  .vy-card {
+    background-color: var(--vy-surface);
+    border: 1px solid var(--vy-border);
+    border-radius: 1.25rem;
+  }
+  .vy-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.85rem 1.75rem;
+    border-radius: 999px;
+    background-color: var(--vy-accent);
+    color: #fff;
+    font-weight: 600;
+    transition: background-color 0.25s ease, transform 0.25s ease;
+  }
+  .vy-btn:hover {
+    background-color: var(--vy-accent-hover);
+  }
+  .vy-btn:disabled {
+    opacity: 0.75;
+    cursor: wait;
+  }
+  .vy-input {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.7rem 1rem;
+    background-color: #fff;
+    border: 1px solid var(--vy-border);
+    border-radius: 0.75rem;
+    color: var(--vy-heading);
+    font-size: 1rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .vy-input::placeholder {
+    color: #8a9890;
+  }
+  .vy-input:focus {
+    outline: none;
+    border-color: var(--vy-accent);
+    box-shadow: 0 0 0 3px rgba(201, 122, 43, 0.22);
+  }
+  .vy-input[aria-invalid="true"] {
+    border-color: #a63d2f;
+  }
+  .vy-eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--vy-accent);
+  }
+}

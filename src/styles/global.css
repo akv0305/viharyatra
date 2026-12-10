@@ -113,6 +113,14 @@
   .vy-input[aria-invalid="true"] {
     border-color: #a63d2f;
   }
+  .prose-vy p {
+    margin-top: 1rem;
+    font-size: 1.05rem;
+    line-height: 1.8;
+  }
+  .prose-vy p:first-child {
+    margin-top: 0;
+  }
   .vy-eyebrow {
     text-transform: uppercase;
     letter-spacing: 0.22em;

@@ -1,0 +1,99 @@
+---
+import { journeyStatusLabels, journeyTypeLabels, journeyStatuses, journeyTypes } from "../data/journeyMeta";
+
+interface Props {
+  /** Only values that actually occur in the catalog are offered. */
+  types: string[];
+  durations: string[];
+  themes: string[];
+  statuses: string[];
+}
+
+const { types, durations, themes, statuses } = Astro.props;
+
+const typeOptions = journeyTypes.filter((t) => types.includes(t)).map((t) => ({ value: t, label: journeyTypeLabels[t] }));
+const statusOptions = journeyStatuses.filter((s) => statuses.includes(s)).map((s) => ({ value: s, label: journeyStatusLabels[s] }));
+const durationOptions = durations.map((v) => ({ value: v, label: v }));
+const themeOptions = themes.map((v) => ({ value: v, label: v }));
+
+const groups = [
+  { key: "type", label: "Journey type", options: typeOptions },
+  { key: "duration", label: "Duration", options: durationOptions },
+  { key: "theme", label: "Theme", options: themeOptions },
+  { key: "status", label: "Status", options: statusOptions },
+];
+---
+
+<form id="journey-filters" class="vy-card p-5 sm:p-6" aria-label="Filter journeys" onsubmit="return false">
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    {
+      groups.map((g) => (
+        <div>
+          <label for={`filter-${g.key}`} class="mb-1.5 block text-sm font-semibold text-forest">
+            {g.label}
+          </label>
+          <select id={`filter-${g.key}`} data-filter={g.key} class="vy-input">
+            <option value="">All</option>
+            {g.options.map((o) => (
+              <option value={o.value}>{o.label}</option>
+            ))}
+          </select>
+        </div>
+      ))
+    }
+  </div>
+  <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+    <p id="filter-count" class="text-sm text-pine" aria-live="polite"></p>
+    <button type="button" id="filter-reset" class="text-sm font-semibold text-terracotta underline underline-offset-4 hover:text-terracotta-dark">
+      Clear filters
+    </button>
+  </div>
+</form>
+
+<script>
+  const form = document.getElementById("journey-filters");
+  if (form) {
+    const selects = Array.from(form.querySelectorAll<HTMLSelectElement>("select[data-filter]"));
+    const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-journey-card]"));
+    const count = document.getElementById("filter-count")!;
+    const empty = document.getElementById("filter-empty");
+    const reset = document.getElementById("filter-reset")!;
+
+    const apply = () => {
+      const active: Record<string, string> = {};
+      selects.forEach((s) => (active[s.dataset.filter!] = s.value));
+      let shown = 0;
+      cards.forEach((card) => {
+        const ok =
+          (!active.type || card.dataset.type === active.type) &&
+          (!active.duration || card.dataset.duration === active.duration) &&
+          (!active.theme || card.dataset.theme === active.theme) &&
+          (!active.status || card.dataset.status === active.status);
+        // The wrapper <li> carries the layout, so hide that when present.
+        const target = (card.closest("[data-journey-item]") as HTMLElement | null) ?? card;
+        target.hidden = !ok;
+        if (ok) shown++;
+      });
+      count.textContent = `Showing ${shown} of ${cards.length} journeys`;
+      empty?.classList.toggle("hidden", shown !== 0);
+
+      const params = new URLSearchParams();
+      Object.entries(active).forEach(([k, v]) => v && params.set(k, v));
+      const qs = params.toString();
+      history.replaceState(null, "", qs ? `?${qs}` : location.pathname);
+    };
+
+    // Restore from URL so filtered views are shareable.
+    const initial = new URLSearchParams(location.search);
+    selects.forEach((s) => {
+      const v = initial.get(s.dataset.filter!);
+      if (v && Array.from(s.options).some((o) => o.value === v)) s.value = v;
+      s.addEventListener("change", apply);
+    });
+    reset.addEventListener("click", () => {
+      selects.forEach((s) => (s.value = ""));
+      apply();
+    });
+    apply();
+  }
+</script>

@@ -1,0 +1,31 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import { guardPage } from "../../lib/guard";
+
+// Gated by pages.journal.enabled in src/data/siteConfig.ts (currently false).
+// While disabled, /journal redirects to "/", is hidden from menus and excluded from the sitemap.
+const blocked = guardPage(Astro, "journal");
+if (blocked) return blocked;
+---
+
+<BaseLayout
+  title="Journal | ViharYatra"
+  description="Notes, stories and slow-travel ideas from the ViharYatra team."
+>
+  <PageHeader
+    eyebrow="Journal"
+    title="Notes from the slow lane"
+    lead="Stories, recipes and slow-travel ideas. Our first entries are on the way."
+  />
+
+  <section class="py-16 md:py-24">
+    <div class="mx-auto max-w-3xl px-5 sm:px-8">
+      <!--
+        READY TO ACTIVATE: when you add a `journal` content collection, list posts here.
+        See README ("Activating the Journal").
+      -->
+      <p class="vy-card p-8 text-center text-pine">No entries yet. Check back soon.</p>
+    </div>
+  </section>
+</BaseLayout>

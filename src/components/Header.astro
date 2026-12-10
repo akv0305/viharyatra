@@ -1,16 +1,74 @@
 ---
-// Minimal top bar. Add <nav> links here later (/retreats, /philosophy, /about, /contact).
+import { getNavItems, pageHref, site } from "../data/siteConfig";
+
+const items = getNavItems("header");
+const current = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isCurrent = (href: string) => {
+  const h = href.replace(/\/$/, "") || "/";
+  return h === "/" ? current === "/" : current === h || current.startsWith(h + "/");
+};
+const contactHref = pageHref("contact", "/#inquiry");
 ---
 
-<header class="border-b border-stone-border/70">
-  <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-4 sm:px-8">
+<header class="sticky top-0 z-40 border-b border-stone-border/70 bg-sand/95 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
     <a href="/" class="font-serif text-xl font-semibold tracking-wide text-forest sm:text-2xl">
       ViharYatra<span class="text-terracotta">.in</span>
     </a>
-    <span
-      class="rounded-full border border-stone-border bg-stone px-3 py-1.5 text-center text-[0.72rem] font-medium leading-tight text-pine sm:px-4 sm:text-sm"
-    >
-      Join the Founding Circle&nbsp;•&nbsp;Curated Small-Group Retreats
-    </span>
+
+    <nav aria-label="Primary" class="hidden items-center gap-7 md:flex">
+      {
+        items.map((item) => (
+          <a
+            href={item.href}
+            aria-current={isCurrent(item.href) ? "page" : undefined}
+            class:list={[
+              "text-[0.95rem] font-medium transition-colors hover:text-terracotta-dark",
+              isCurrent(item.href) ? "text-terracotta-dark" : "text-forest",
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <a
+        href={contactHref}
+        class="rounded-full bg-terracotta px-5 py-2 text-[0.9rem] font-semibold text-white transition-colors hover:bg-terracotta-dark"
+      >
+        Plan a journey
+      </a>
+    </nav>
+
+    <!-- Mobile menu (no JS needed) -->
+    <details class="group relative md:hidden">
+      <summary
+        class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full border border-stone-border bg-stone text-forest [&::-webkit-details-marker]:hidden"
+        aria-label="Menu"
+      >
+        <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path class="group-open:hidden" d="M4 7h16M4 12h16M4 17h16"></path>
+          <path class="hidden group-open:block" d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </summary>
+      <nav
+        aria-label="Mobile"
+        class="vy-card absolute right-0 top-14 flex w-64 flex-col gap-1 p-3 shadow-[0_18px_40px_-24px_rgba(30,63,50,0.45)]"
+      >
+        {
+          items.map((item) => (
+            <a
+              href={item.href}
+              aria-current={isCurrent(item.href) ? "page" : undefined}
+              class="rounded-lg px-4 py-2.5 font-medium text-forest hover:bg-sand"
+            >
+              {item.label}
+            </a>
+          ))
+        }
+        <a href={contactHref} class="mt-1 rounded-full bg-terracotta px-4 py-3 text-center font-semibold text-white hover:bg-terracotta-dark">
+          Plan a journey
+        </a>
+      </nav>
+    </details>
   </div>
 </header>

@@ -1,5 +1,8 @@
 ---
 import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { site } from "../data/siteConfig";
 
 interface Props {
   title?: string;
@@ -9,13 +12,13 @@ interface Props {
 }
 
 const {
-  title = "ViharYatra — Travel Slow. Explore More. | Coming Soon 2026",
-  description = "ViharYatra is launching curated small-group 3-day nature, wellness and culinary retreats from Hyderabad. Join the Founding Circle for priority invites.",
+  title = `${site.name} — ${site.tagline}`,
+  description = "ViharYatra designs slow, unhurried journeys: retreats, couple and honeymoon trips, teenager trips, family circles and custom group journeys, with comfortable transport and home-style food.",
   image = "/images/og-image.png",
   noindex = false,
 } = Astro.props;
 
-const siteUrl = Astro.site ?? new URL("https://viharyatra.in");
+const siteUrl = Astro.site ?? new URL(site.url);
 const canonical = new URL(Astro.url.pathname, siteUrl).href;
 const ogImage = new URL(image, siteUrl).href;
 ---
@@ -33,7 +36,7 @@ const ogImage = new URL(image, siteUrl).href;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="ViharYatra" />
+    <meta property="og:site_name" content={site.name} />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -54,10 +57,10 @@ const ogImage = new URL(image, siteUrl).href;
     <script type="application/ld+json" is:inline set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "TravelAgency",
-      name: "ViharYatra",
-      url: "https://viharyatra.in",
-      slogan: "Travel Slow. Explore More.",
-      email: "info@viharyatra.in",
+      name: site.name,
+      url: site.url,
+      slogan: site.tagline,
+      email: site.email,
       address: { "@type": "PostalAddress", addressLocality: "Hyderabad", addressRegion: "Telangana", addressCountry: "IN" },
     })} />
   </head>
@@ -68,10 +71,10 @@ const ogImage = new URL(image, siteUrl).href;
     >
       Skip to content
     </a>
-    <slot name="header" />
+    <Header />
     <main id="main">
       <slot />
     </main>
-    <slot name="footer" />
+    <Footer />
   </body>
 </html>

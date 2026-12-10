@@ -1,0 +1,95 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { guardPage } from "../lib/guard";
+import { pageHref } from "../data/siteConfig";
+
+const blocked = guardPage(Astro, "experiences");
+if (blocked) return blocked;
+
+const journeysHref = pageHref("journeys", "/#inquiry");
+
+const experiences = [
+  {
+    id: "retreats",
+    type: "retreat",
+    title: "Retreats",
+    lead: "Restorative stays for rest, nature, wellness and good food.",
+    body: "A single quiet base, gentle morning practice, light regional meals and long unscheduled afternoons. Ideal for individuals, friends, colleagues and anyone who needs to exhale.",
+    points: ["Single-base stays at private estates", "Gentle yoga and breathwork for all levels", "Fresh, home-style regional food"],
+  },
+  {
+    id: "couple-honeymoon",
+    type: "couple-honeymoon",
+    title: "Couple & Honeymoon Trips",
+    lead: "Private, peaceful time for two.",
+    body: "Honeymoons, anniversaries or simply a long-overdue pause together. We pick calm, secluded settings and leave the days open so you can set the pace.",
+    points: ["Secluded, quiet settings", "Flexible days with no group schedule", "A candle-lit dinner for two"],
+  },
+  {
+    id: "teenager",
+    type: "teenager",
+    title: "Teenager Trips",
+    lead: "Screen-light, hands-on and unhurried.",
+    body: "Open-air days, craft and farm experiences, shared meals and real conversation, in small groups where every teenager is known by name. Reassuring for parents, enjoyable for teens.",
+    points: ["Hands-on craft and nature activities", "Small, supervised, friendly groups", "Campfire and acoustic evenings"],
+  },
+  {
+    id: "family-custom",
+    type: "family-custom",
+    title: "Family & Custom Journeys",
+    lead: "Your circle, your journey.",
+    body: "Multi-generational families, friend groups, reunions and celebrations. Tell us who is coming and we shape the destination, length and rhythm around them.",
+    points: ["Duration, place and pace shaped around your group", "Comfortable for children through grandparents", "One base, shared time, easy logistics"],
+  },
+];
+---
+
+<BaseLayout
+  title="Experiences | ViharYatra"
+  description="Retreats, couple and honeymoon trips, teenager trips and family or custom journeys: slow travel formats from ViharYatra."
+>
+  <PageHeader
+    eyebrow="Experiences"
+    title="Many ways to travel slowly"
+    lead="The same unhurried approach, shaped for different circles of people."
+  />
+
+  <section class="py-16 md:py-24">
+    <div class="mx-auto max-w-5xl space-y-8 px-5 sm:px-8">
+      {
+        experiences.map((e) => (
+          <article id={e.id} class="vy-card scroll-mt-24 p-7 sm:p-10">
+            <div class="grid gap-6 md:grid-cols-[1.3fr_1fr] md:gap-10">
+              <div>
+                <p class="vy-eyebrow">{e.lead}</p>
+                <h2 class="mt-3 text-3xl font-semibold sm:text-4xl">{e.title}</h2>
+                <p class="mt-4 text-pine">{e.body}</p>
+                <a
+                  href={`${journeysHref}${journeysHref.startsWith("/journeys") ? `?type=${e.type}` : ""}`}
+                  class="mt-6 inline-block font-semibold text-terracotta underline decoration-terracotta/40 underline-offset-4 hover:text-terracotta-dark"
+                >
+                  See matching journeys &rarr;
+                </a>
+              </div>
+              <ul class="space-y-3 self-center">
+                {e.points.map((p) => (
+                  <li class="flex gap-3 text-pine">
+                    <span class="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-terracotta" aria-hidden="true" />
+                    <span>{p}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="border-t border-stone-border/70 bg-white/40 px-5 py-16 text-center sm:px-8">
+    <h2 class="text-3xl font-semibold sm:text-4xl">Something else in mind?</h2>
+    <p class="mx-auto mt-4 max-w-xl text-pine">Every journey can be shaped. Tell us what you are imagining.</p>
+    <a href={pageHref("contact", "/#inquiry")} class="vy-btn mt-8 !w-auto">Start a conversation</a>
+  </section>
+</BaseLayout>

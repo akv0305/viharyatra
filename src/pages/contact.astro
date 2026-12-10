@@ -1,0 +1,33 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import InquiryForm from "../components/InquiryForm.astro";
+import { guardPage } from "../lib/guard";
+import { site } from "../data/siteConfig";
+
+const blocked = guardPage(Astro, "contact");
+if (blocked) return blocked;
+---
+
+<BaseLayout
+  title="Contact | ViharYatra"
+  description="Get in touch with ViharYatra to plan a retreat, couple or honeymoon trip, teenager trip, family circle or custom journey."
+>
+  <PageHeader
+    eyebrow="Contact"
+    title="Let us plan something slow"
+    lead="Share a few details and we will reply personally on WhatsApp. You can also email us directly."
+  />
+
+  <section class="px-5 py-16 sm:px-8 md:py-24">
+    <InquiryForm id="inquiry" variant="early-access" heading="Send us a message" buttonLabel="Send inquiry" />
+    <p class="mt-10 text-center text-pine">
+      Prefer email?
+      <a href={`mailto:${site.email}`} class="font-medium text-forest underline decoration-terracotta/50 underline-offset-4 hover:text-terracotta-dark">
+        {site.email}
+      </a>
+      <br />
+      Based in {site.base}.
+    </p>
+  </section>
+</BaseLayout>

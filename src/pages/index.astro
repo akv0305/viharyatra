@@ -1,16 +1,172 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Header from "../components/Header.astro";
-import HeroWaitlist from "../components/HeroWaitlist.astro";
-import ConceptGrid from "../components/ConceptGrid.astro";
-import HowWeTravel from "../components/HowWeTravel.astro";
-import Footer from "../components/Footer.astro";
+import Logo from "../components/Logo.astro";
+import JourneyCard from "../components/JourneyCard.astro";
+import InquiryForm from "../components/InquiryForm.astro";
+import { getFeaturedJourneys } from "../lib/journeys";
+import { journeyTypeLabels } from "../data/journeyMeta";
+import { pageHref } from "../data/siteConfig";
+
+const featured = await getFeaturedJourneys(3);
+const journeysHref = pageHref("journeys", "/#inquiry");
+const experiencesHref = pageHref("experiences", "/#inquiry");
+const philosophyHref = pageHref("philosophy", "/#standard");
+
+const standard = [
+  { title: "One base, no rushing", body: "We favour a single quiet stay over daily packing. Unpack once, and let the place do the work." },
+  { title: "Fewer things, done well", body: "Mornings, afternoons and evenings have a gentle flow, not a checklist. There is always room to simply sit." },
+  { title: "Small, personal groups", body: "Journeys stay small enough that you are known by name and that nobody is ever herded." },
+  { title: "Comfortable transport", body: "Arriving should be restful too. Every journey includes comfortable transport and unhurried travel days." },
+];
+
+const approach = [
+  { title: "Food that feels good", body: "Fresh regional meals made with seasonal produce, unpolished millets, cold-pressed oils and light, home-style spices, cooked under our kitchen supervision." },
+  { title: "Gentle wellness", body: "Easy morning yoga, guided breathing, traditional oil therapies and plenty of unscheduled rest. Wellness here means being unhurried." },
+  { title: "Craft, culture, stories", body: "Hands-on time with local artisans, uncrowded heritage places and warm, unplugged evenings with good company." },
+];
+
+const formats = [
+  { key: "retreat", body: "Restorative stays focused on nature, wellness and food." },
+  { key: "couple-honeymoon", body: "Private, peaceful time for two. Honeymoons and anniversaries welcome." },
+  { key: "teenager", body: "Screen-light, hands-on trips that let teenagers breathe, explore and connect." },
+  { key: "family-custom", body: "Families, friend groups and custom circles, shaped around who is travelling." },
+] as const;
 ---
 
 <BaseLayout>
-  <Header slot="header" />
-  <HeroWaitlist />
-  <ConceptGrid />
-  <HowWeTravel />
-  <Footer slot="footer" />
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div class="mx-auto max-w-4xl px-5 pb-20 pt-10 text-center sm:px-8 sm:pt-14 md:pb-28">
+      <Logo size="hero" />
+      <p class="vy-eyebrow mt-8">Travel Slow. Explore More.</p>
+      <h1 class="mx-auto mt-5 max-w-3xl text-4xl font-semibold leading-[1.1] sm:text-5xl md:text-6xl">
+        Unhurried journeys, for every kind of traveller.
+      </h1>
+      <p class="mx-auto mt-6 max-w-2xl text-[1.05rem] leading-relaxed text-pine md:text-lg">
+        Retreats, couple and honeymoon trips, teenager trips, family circles and custom group journeys, built around
+        quiet places, clean home-style food and days that are never rushed.
+      </p>
+      <div class="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+        <a href={journeysHref} class="vy-btn !w-auto">Explore journeys</a>
+        <a href="#inquiry" class="font-semibold text-terracotta underline decoration-terracotta/40 underline-offset-4 hover:text-terracotta-dark">
+          Request early access &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slow-Travel Standard -->
+  <section id="standard" class="border-y border-stone-border/70 bg-white/40 py-20 md:py-28">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="vy-eyebrow">The Slow-Travel Standard</p>
+        <h2 class="mt-4 text-4xl font-semibold sm:text-5xl">A different rhythm of travel</h2>
+        <p class="mt-5 text-pine">Four promises we hold every journey to, whatever the destination, season or group.</p>
+      </div>
+      <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          standard.map((s, i) => (
+            <article class="vy-card p-7">
+              <p class="font-serif text-5xl font-medium text-terracotta/80" aria-hidden="true">{String(i + 1).padStart(2, "0")}</p>
+              <h3 class="mt-3 text-2xl font-semibold">{s.title}</h3>
+              <p class="mt-3 text-pine">{s.body}</p>
+            </article>
+          ))
+        }
+      </div>
+      <p class="mt-10 text-center">
+        <a href={philosophyHref} class="font-semibold text-terracotta underline decoration-terracotta/40 underline-offset-4 hover:text-terracotta-dark">
+          Read our philosophy &rarr;
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Featured / upcoming journeys -->
+  <section class="py-20 md:py-28">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="vy-eyebrow">Featured &amp; Upcoming</p>
+        <h2 class="mt-4 text-4xl font-semibold sm:text-5xl">Journeys we are shaping</h2>
+      </div>
+      {
+        featured.length > 0 ? (
+          <ul class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {featured.map((j) => (
+              <li>
+                <JourneyCard journey={j} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="vy-card mx-auto mt-12 max-w-xl p-8 text-center text-pine">
+            Our first journeys are being curated right now. Leave your details below and we will invite you first.
+          </p>
+        )
+      }
+      <p class="mt-10 text-center">
+        <a href={journeysHref} class="font-semibold text-terracotta underline decoration-terracotta/40 underline-offset-4 hover:text-terracotta-dark">
+          See all journeys &rarr;
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Culinary & Wellness -->
+  <section class="border-y border-stone-border/70 bg-white/40 py-20 md:py-28">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="vy-eyebrow">Culinary &amp; Wellness Approach</p>
+        <h2 class="mt-4 text-4xl font-semibold sm:text-5xl">Eat well. Rest well. Feel well.</h2>
+      </div>
+      <div class="mt-14 grid gap-6 md:grid-cols-3">
+        {
+          approach.map((a) => (
+            <article class="vy-card p-7 sm:p-8">
+              <h3 class="text-2xl font-semibold">{a.title}</h3>
+              <p class="mt-3 text-pine">{a.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Multi-format overview -->
+  <section class="py-20 md:py-28">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="vy-eyebrow">Journeys For Every Circle</p>
+        <h2 class="mt-4 text-4xl font-semibold sm:text-5xl">One way of travelling, many ways to gather</h2>
+      </div>
+      <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          formats.map((f) => (
+            <article class="vy-card p-7">
+              <h3 class="text-2xl font-semibold">{journeyTypeLabels[f.key]}</h3>
+              <p class="mt-3 text-pine">{f.body}</p>
+            </article>
+          ))
+        }
+      </div>
+      <p class="mt-10 text-center">
+        <a href={experiencesHref} class="font-semibold text-terracotta underline decoration-terracotta/40 underline-offset-4 hover:text-terracotta-dark">
+          Explore experiences &rarr;
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Early access -->
+  <section class="border-t border-stone-border/70 bg-white/40 px-5 py-20 sm:px-8 md:py-28">
+    <InquiryForm
+      id="inquiry"
+      variant="early-access"
+      heading="Request early access"
+      intro="Leave your details for priority invites as new journeys open. Tell us who you would travel with, and we will keep you in mind."
+      buttonLabel="Request early access"
+      successTitle="Welcome, you are on the list"
+      successBody="We will reach out on WhatsApp as new journeys open. No rush, good journeys take their time."
+    />
+  </section>
 </BaseLayout>

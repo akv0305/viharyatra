@@ -1,17 +1,43 @@
 ---
 import Logo from "./Logo.astro";
+import { getNavItems, site } from "../data/siteConfig";
+
+const items = getNavItems("footer");
+const year = new Date().getFullYear();
 ---
 
 <footer class="border-t border-stone-border bg-stone/60">
-  <div class="mx-auto max-w-6xl px-5 py-12 text-center sm:px-8">
-    <Logo size="footer" class="opacity-90" />
-    <p class="mt-5 font-serif text-xl text-forest">ViharYatra — Travel Slow. Explore More.</p>
-    <p class="mt-3 text-[0.95rem] text-pine">Base: Hyderabad, Telangana, India</p>
-    <p class="mt-1 text-[0.95rem]">
-      <a href="mailto:info@viharyatra.in" class="font-medium text-forest underline decoration-terracotta/50 underline-offset-4 hover:text-terracotta-dark">
-        info@viharyatra.in
-      </a>
+  <div class="mx-auto max-w-6xl px-5 py-12 sm:px-8">
+    <div class="grid gap-10 md:grid-cols-[1.2fr_1fr]">
+      <div class="text-center md:text-left">
+        <Logo size="footer" class="opacity-90 md:!mx-0" />
+        <p class="mt-5 font-serif text-xl text-forest">{site.name} — {site.tagline}</p>
+        <p class="mt-3 text-[0.95rem] text-pine">Based in {site.base}. Journeys from multiple departure hubs.</p>
+        <p class="mt-1 text-[0.95rem]">
+          <a href={`mailto:${site.email}`} class="font-medium text-forest underline decoration-terracotta/50 underline-offset-4 hover:text-terracotta-dark">
+            {site.email}
+          </a>
+        </p>
+      </div>
+
+      <nav aria-label="Footer" class="text-center md:text-left">
+        <p class="vy-eyebrow">Explore</p>
+        <ul class="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5">
+          {
+            items.map((item) => (
+              <li>
+                <a href={item.href} class="text-[0.97rem] text-forest hover:text-terracotta-dark">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+
+    <p class="mt-10 border-t border-stone-border pt-6 text-center text-sm text-pine/80">
+      © {year} {site.name}. All rights reserved.
     </p>
-    <p class="mt-8 text-sm text-pine/80">© 2026 ViharYatra. All rights reserved.</p>
   </div>
 </footer>

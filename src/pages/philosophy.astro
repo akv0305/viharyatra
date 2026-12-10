@@ -1,0 +1,62 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { guardPage } from "../lib/guard";
+import { pageHref } from "../data/siteConfig";
+
+const blocked = guardPage(Astro, "philosophy");
+if (blocked) return blocked;
+
+const principles = [
+  { title: "Travel slow", body: "Fewer places, longer stays. We would rather you know one place well than see ten from a window." },
+  { title: "Explore more", body: "Slowing down is how you notice more: the light at dawn, a craftsperson's hands, the taste of a dish cooked the way it has always been." },
+  { title: "Quiet over crowded", body: "We choose private estates, homestays and uncrowded places over noisy, commercial stops." },
+  { title: "Food as care", body: "Fresh, regional, home-style meals made with seasonal ingredients and light spices. Food that leaves you feeling good." },
+  { title: "Rhythm, not checklists", body: "Each day has a gentle morning, afternoon and evening flow, with space to follow your own energy." },
+  { title: "Comfortable transport, always", body: "Getting there should be restful. Every journey includes comfortable transport and sensible, unhurried travel days." },
+  { title: "Open to everyone", body: "Slow travel is not for one age or one kind of traveller. It is for retreats, couples, teenagers, families and any circle that wants to unhurry." },
+];
+---
+
+<BaseLayout
+  title="Philosophy | ViharYatra"
+  description="ViharYatra's slow-travel philosophy: fewer places, longer stays, quiet settings, fresh regional food and comfortable transport."
+>
+  <PageHeader
+    eyebrow="Philosophy"
+    title="Travel Slow. Explore More."
+    lead="Why we design journeys the way we do, and what you can expect from every one of them."
+  />
+
+  <section class="py-16 md:py-24">
+    <div class="mx-auto max-w-5xl px-5 sm:px-8">
+      <div class="mx-auto max-w-3xl text-center">
+        <p class="font-serif text-2xl leading-snug text-forest sm:text-3xl">
+          &ldquo;Vihar&rdquo; means to wander at ease. &ldquo;Yatra&rdquo; means journey. Together: a journey taken without hurry.
+        </p>
+      </div>
+
+      <div class="mt-14 grid gap-6 sm:grid-cols-2">
+        {
+          principles.map((p, i) => (
+            <article class="vy-card p-7 sm:p-8">
+              <p class="font-serif text-4xl font-medium text-terracotta/80" aria-hidden="true">{String(i + 1).padStart(2, "0")}</p>
+              <h2 class="mt-2 text-2xl font-semibold sm:text-[1.7rem]">{p.title}</h2>
+              <p class="mt-3 text-pine">{p.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-stone-border/70 bg-white/40 px-5 py-16 text-center sm:px-8">
+    <h2 class="text-3xl font-semibold sm:text-4xl">See the philosophy in practice</h2>
+    <div class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+      <a href={pageHref("journeys", "/#inquiry")} class="vy-btn !w-auto">Explore journeys</a>
+      <a href={pageHref("experiences", "/#inquiry")} class="font-semibold text-terracotta underline decoration-terracotta/40 underline-offset-4 hover:text-terracotta-dark">
+        Browse experiences &rarr;
+      </a>
+    </div>
+  </section>
+</BaseLayout>

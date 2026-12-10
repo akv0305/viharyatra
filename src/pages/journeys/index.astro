@@ -1,0 +1,75 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import JourneyCard from "../../components/JourneyCard.astro";
+import FilterBar from "../../components/FilterBar.astro";
+import InquiryForm from "../../components/InquiryForm.astro";
+import { guardPage } from "../../lib/guard";
+import { getEnabledJourneys, uniqueSorted } from "../../lib/journeys";
+
+const blocked = guardPage(Astro, "journeys");
+if (blocked) return blocked;
+
+const journeys = await getEnabledJourneys();
+const types = uniqueSorted(journeys.map((j) => j.data.journeyType));
+const durations = uniqueSorted(journeys.map((j) => j.data.durationLabel));
+const themes = uniqueSorted(journeys.map((j) => j.data.theme));
+const statuses = uniqueSorted(journeys.map((j) => j.data.status));
+---
+
+<BaseLayout
+  title="Journeys | ViharYatra"
+  description="Browse ViharYatra journeys: retreats, couple and honeymoon trips, teenager trips and family or custom journeys. Filter by type, duration, theme and status."
+>
+  <PageHeader
+    eyebrow="Journeys"
+    title="Find a journey that fits your pace"
+    lead="Filter by who is travelling, how long you have, what you love and where a journey stands right now."
+  />
+
+  <section class="py-14 md:py-20">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8">
+      {
+        journeys.length > 0 ? (
+          <>
+            <FilterBar types={types} durations={durations} themes={themes} statuses={statuses} />
+            <ul class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {journeys.map((j) => (
+                <li data-journey-item>
+                  <JourneyCard journey={j} filterable />
+                </li>
+              ))}
+            </ul>
+            <p id="filter-empty" class="vy-card mx-auto mt-10 hidden max-w-xl p-8 text-center text-pine">
+              No journeys match those filters yet. Try clearing a filter, or tell us what you have in mind below.
+            </p>
+          </>
+        ) : (
+          <p class="vy-card mx-auto max-w-xl p-8 text-center text-pine">
+            Our journeys are being curated. Tell us what you are looking for below and we will be in touch first.
+          </p>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="border-t border-stone-border/70 bg-white/40 px-5 py-20 sm:px-8 md:py-24" id="destination-interest">
+    <div class="mx-auto mb-10 max-w-2xl text-center">
+      <p class="vy-eyebrow">Upcoming Destination Interest</p>
+      <h2 class="mt-4 text-4xl font-semibold sm:text-5xl">Somewhere new calling you?</h2>
+      <p class="mt-5 text-pine">
+        We are adding new destinations, from nearby hills and coasts to farther domestic and international journeys.
+        Tell us where you would love to slow down and we will let you know as plans take shape.
+      </p>
+    </div>
+    <InquiryForm
+      id="destination-interest-form"
+      variant="destination-interest"
+      heading="Tell us where you would go"
+      intro="Your interest helps us decide which journeys to curate next."
+      buttonLabel="Share my interest"
+      successTitle="Noted, thank you"
+      successBody="We will write to you on WhatsApp as plans for new destinations take shape."
+    />
+  </section>
+</BaseLayout>

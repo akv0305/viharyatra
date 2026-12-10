@@ -1,0 +1,60 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { guardPage } from "../lib/guard";
+import { pageHref, site } from "../data/siteConfig";
+
+const blocked = guardPage(Astro, "about");
+if (blocked) return blocked;
+---
+
+<BaseLayout
+  title="About | ViharYatra"
+  description="ViharYatra is a slow-travel company based in Hyderabad, designing unhurried journeys for retreats, couples, teenagers, families and custom groups."
+>
+  <PageHeader
+    eyebrow="About"
+    title="Travel that takes its time"
+    lead="ViharYatra began with a simple belief: the best journeys are the ones you are never rushed through."
+  />
+
+  <section class="py-16 md:py-24">
+    <div class="mx-auto max-w-3xl space-y-6 px-5 text-[1.05rem] leading-relaxed text-pine sm:px-8">
+      <p>
+        We are based in {site.base.split(",")[0]} and design journeys for people who would rather arrive properly than
+        rush through. Each journey is small, carefully paced and built around quiet places, fresh home-style food and
+        comfortable transport.
+      </p>
+      <p>
+        ViharYatra is for anyone who wants to travel slowly: a retreat for one, a honeymoon for two, a weekend for
+        teenagers, a gathering of family or a custom journey for your own circle.
+      </p>
+      <p>
+        We start from Hyderabad today, and we are building towards more departure hubs, longer journeys and,
+        in time, destinations across India and beyond.
+      </p>
+
+      <h2 class="!mt-12 text-3xl font-semibold sm:text-4xl">What we care about</h2>
+      <ul class="space-y-3">
+        {
+          [
+            "Unhurried days with room to rest",
+            "Fresh, regional, home-style food",
+            "Small groups and personal attention",
+            "Comfortable transport and thoughtful logistics",
+            "Respect for local people, craft and place",
+          ].map((t) => (
+            <li class="flex gap-3">
+              <span class="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-terracotta" aria-hidden="true" />
+              <span>{t}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="pt-6 text-center">
+        <a href={pageHref("contact", "/#inquiry")} class="vy-btn !w-auto">Say hello</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

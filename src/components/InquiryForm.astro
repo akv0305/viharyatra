@@ -25,6 +25,8 @@ interface Props {
   journeySlug?: string;
   /** Preselected interest. */
   interest?: string;
+  /** Short 4-field version: name, WhatsApp, journey interest, one-line note. */
+  compact?: boolean;
 }
 
 const {
@@ -38,6 +40,7 @@ const {
   journeyTitle,
   journeySlug,
   interest = "",
+  compact = false,
 } = Astro.props;
 
 const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? "";
@@ -45,8 +48,18 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? "";
 
 const showDestination = variant === "destination-interest";
 const showInterest = variant !== "seat-hold";
-const showGroup = variant !== "destination-interest";
+const showGroup = variant !== "destination-interest" && !compact;
+const showEmail = !compact;
+const showCity = !compact;
 const p = `${id}-`;
+
+/** Plural labels used by the short homepage form. */
+const interestLabels: Record<(typeof journeyTypes)[number], string> = {
+  retreat: "Retreats",
+  "couple-honeymoon": "Couple & Honeymoon",
+  teenager: "Teenager Trips",
+  "family-custom": "Family & Custom",
+};
 ---
 
 <section id={id} class="scroll-mt-24">
@@ -84,24 +97,28 @@ const p = `${id}-`;
           <p data-err="phone" class="mt-1.5 hidden text-sm text-[#a63d2f]" role="alert"></p>
         </div>
 
+        {
+          showEmail && (
         <div>
           <label for={`${p}email`} class="mb-1.5 block text-sm font-semibold text-forest">
             Email <span class="font-normal text-pine/70">(optional)</span>
           </label>
           <input id={`${p}email`} name="email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com" class="vy-input" />
         </div>
+          )
+        }
 
         {
           showInterest && (
             <div>
               <label for={`${p}interest`} class="mb-1.5 block text-sm font-semibold text-forest">
-                What kind of journey? <span class="font-normal text-pine/70">(optional)</span>
+                {compact ? "Journey interest" : "What kind of journey?"} <span class="font-normal text-pine/70">(optional)</span>
               </label>
               <select id={`${p}interest`} name="interest" class="vy-input">
-                <option value="">Not sure yet</option>
+                <option value="">{compact ? "Choose a journey type" : "Not sure yet"}</option>
                 {journeyTypes.map((t) => (
                   <option value={t} selected={interest === t}>
-                    {journeyTypeLabels[t]}
+                    {compact ? interestLabels[t] : journeyTypeLabels[t]}
                   </option>
                 ))}
               </select>
@@ -131,18 +148,28 @@ const p = `${id}-`;
           )
         }
 
+        {
+          showCity && (
         <div>
           <label for={`${p}city`} class="mb-1.5 block text-sm font-semibold text-forest">
             City <span class="font-normal text-pine/70">(optional)</span>
           </label>
           <input id={`${p}city`} name="city" type="text" autocomplete="address-level2" maxlength="80" placeholder="Where would you travel from?" class="vy-input" />
         </div>
+          )
+        }
 
         <div>
           <label for={`${p}message`} class="mb-1.5 block text-sm font-semibold text-forest">
-            Anything we should know? <span class="font-normal text-pine/70">(optional)</span>
+            {compact ? "A note" : "Anything we should know?"} <span class="font-normal text-pine/70">(optional)</span>
           </label>
-          <textarea id={`${p}message`} name="message" rows="3" maxlength="800" placeholder="Preferred dates, dietary needs, celebrations, pace..." class="vy-input min-h-[6rem]"></textarea>
+          {
+            compact ? (
+              <input id={`${p}message`} name="message" type="text" maxlength="160" placeholder="e.g. travelling in March, family of 5" class="vy-input" />
+            ) : (
+              <textarea id={`${p}message`} name="message" rows="3" maxlength="800" placeholder="Preferred dates, dietary needs, celebrations, pace..." class="vy-input min-h-[6rem]"></textarea>
+            )
+          }
         </div>
 
         <!-- honeypot -->

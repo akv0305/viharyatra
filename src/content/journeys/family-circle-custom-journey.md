@@ -21,6 +21,8 @@ highlights:
   - "A good fit for reunions, celebrations and milestone trips"
 stayNotes: "We recommend a private estate or homestay where the whole group can be under one roof."
 diningNotes: "Fresh regional meals, planned around everyone's preferences and dietary needs, from children to grandparents."
+image: "../../assets/photos/family.jpg"
+imageAlt: "A long shared wooden table set for a family meal in a homestay garden"
 gallery: []
 featured: false
 ---

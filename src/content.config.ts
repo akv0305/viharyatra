@@ -13,8 +13,11 @@ import { journeyStatuses, journeyTypes } from "./data/journeyMeta";
 
 const journeys = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/journeys" }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
+    /** Card / detail cover photo. Path relative to the .md file, e.g. "../../assets/photos/retreat.jpg". */
+    image: image().optional(),
+    imageAlt: z.string().optional(),
     slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Use lowercase-and-hyphens"),
     /** false = hidden everywhere (listings, home, detail page) without deleting the file. */
     enabled: z.boolean().default(true),

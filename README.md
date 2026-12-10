@@ -23,6 +23,11 @@ Branching and release process: see [GIT_WORKFLOW.md](./GIT_WORKFLOW.md). The ori
 | `src/components/` | Header, Footer, JourneyCard, FilterBar, InquiryForm, PageHeader, Logo |
 | `src/pages/` | Routes |
 
+## Brand assets
+
+- `public/logo.png` is the transparent tortoise logo used by Header and Footer. It is generated from the master artwork `src/assets/viharyatra-logo.png` (cream background) with `node scripts/make-logo.mjs`, which converts the background to alpha so there is no visible box on any surface.
+- Journey cover photos live in `src/assets/photos/` and are referenced from each journey's `image` / `imageAlt` frontmatter. Journeys without an `image` show a neutral placeholder. The photos are AI-generated stand-ins; replace them with real photography when available.
+
 ## Turning things on and off
 
 ### Pages and menus (`src/data/siteConfig.ts`)

@@ -1,5 +1,4 @@
 ---
-import Logo from "./Logo.astro";
 import { getNavItems, site } from "../data/siteConfig";
 
 const items = getNavItems("footer");
@@ -10,8 +9,16 @@ const year = new Date().getFullYear();
   <div class="mx-auto max-w-6xl px-5 py-12 sm:px-8">
     <div class="grid gap-10 md:grid-cols-[1.2fr_1fr]">
       <div class="text-center md:text-left">
-        <Logo size="footer" class="opacity-90 md:!mx-0" />
-        <p class="mt-5 font-serif text-xl text-forest">{site.name} — {site.tagline}</p>
+        <a href="/" class="inline-block" aria-label="ViharYatra home">
+          <img
+            src="/logo.png"
+            alt="ViharYatra: Travel Slow. Explore More."
+            width="1400"
+            height="677"
+            loading="lazy"
+            class="mx-auto h-24 w-auto md:mx-0"
+          />
+        </a>
         <p class="mt-3 text-[0.95rem] text-pine">Based in {site.base}. Journeys from multiple departure hubs.</p>
         <p class="mt-1 text-[0.95rem]">
           <a href={`mailto:${site.email}`} class="font-medium text-forest underline decoration-terracotta/50 underline-offset-4 hover:text-terracotta-dark">

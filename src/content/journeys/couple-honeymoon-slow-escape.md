@@ -21,6 +21,8 @@ highlights:
   - "Suited to honeymoons, anniversaries and long-overdue time together"
 stayNotes: "Quiet, comfortable accommodation in a secluded setting, with room to be together and room to be alone."
 diningNotes: "Light regional meals, a special dinner for two, and fresh fruit and herbal infusions throughout. Dietary needs are planned around in advance."
+image: "../../assets/photos/couple.jpg"
+imageAlt: "A candle-lit dinner table for two on a riverside terrace at dusk"
 gallery: []
 featured: true
 ---

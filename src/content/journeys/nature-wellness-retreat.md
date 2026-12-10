@@ -21,6 +21,8 @@ highlights:
   - "Time set aside for doing nothing at all"
 stayNotes: "A quiet private estate with simple, clean, comfortable rooms. We choose properties for stillness and good air, not for noise or glitter."
 diningNotes: "Home-style regional Indian meals: seasonal produce, unpolished millets, cold-pressed oils and light spicing. Please share dietary needs when you enquire and we will plan around them."
+image: "../../assets/photos/retreat.jpg"
+imageAlt: "A wooden yoga deck at a forest estate at sunrise with mist between the trees"
 gallery: []
 featured: true
 ---

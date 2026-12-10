@@ -21,6 +21,8 @@ highlights:
   - "Calm, supervised, unhurried: reassuring for parents too"
 stayNotes: "Simple, safe, comfortable farm or estate accommodation with shared spaces for evenings together."
 diningNotes: "Wholesome, freshly cooked regional meals that teenagers actually enjoy, with a chance to help in the kitchen."
+image: "../../assets/photos/teen.jpg"
+imageAlt: "A farm courtyard with a clay pottery wheel and open green fields in golden light"
 gallery: []
 featured: true
 ---

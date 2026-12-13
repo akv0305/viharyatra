@@ -27,6 +27,8 @@ interface Props {
   interest?: string;
   /** Short 4-field version: name, WhatsApp, journey interest, one-line note. */
   compact?: boolean;
+  /** destination-interest variant: turns the destination field into a select. */
+  destinationOptions?: string[];
 }
 
 const {
@@ -41,16 +43,17 @@ const {
   journeySlug,
   interest = "",
   compact = false,
+  destinationOptions,
 } = Astro.props;
 
 const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? "";
 const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? "";
 
 const showDestination = variant === "destination-interest";
-const showInterest = variant !== "seat-hold";
+const showInterest = variant !== "seat-hold" && variant !== "destination-interest";
 const showGroup = variant !== "destination-interest" && !compact;
 const showEmail = !compact;
-const showCity = !compact;
+const showCity = !compact && variant !== "destination-interest";
 const p = `${id}-`;
 
 /** Plural labels used by the short homepage form. */
@@ -130,9 +133,43 @@ const interestLabels: Record<(typeof journeyTypes)[number], string> = {
           showDestination && (
             <div>
               <label for={`${p}destination`} class="mb-1.5 block text-sm font-semibold text-forest">
-                Where would you love to go? <span class="font-normal text-pine/70">(optional)</span>
+                {destinationOptions ? "Destination" : "Where would you love to go?"} <span class="font-normal text-pine/70">(optional)</span>
               </label>
-              <input id={`${p}destination`} name="destination_interest" type="text" maxlength="120" placeholder="A region, a country, or just a feeling: hills, coast, heritage..." class="vy-input" />
+              {destinationOptions ? (
+                <select id={`${p}destination`} name="destination_interest" class="vy-input">
+                  <option value="">Choose a destination</option>
+                  {destinationOptions.map((o) => (
+                    <option value={o}>{o}</option>
+                  ))}
+                </select>
+              ) : (
+                <input id={`${p}destination`} name="destination_interest" type="text" maxlength="120" placeholder="A region, a country, or just a feeling: hills, coast, heritage..." class="vy-input" />
+              )}
+            </div>
+          )
+        }
+
+        {
+          showDestination && (
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label for={`${p}period`} class="mb-1.5 block text-sm font-semibold text-forest">
+                  Preferred travel period <span class="font-normal text-pine/70">(optional)</span>
+                </label>
+                <select id={`${p}period`} name="travel_period" class="vy-input">
+                  <option value="">Flexible / not sure</option>
+                  <option>January - March</option>
+                  <option>April - June</option>
+                  <option>July - September</option>
+                  <option>October - December</option>
+                </select>
+              </div>
+              <div>
+                <label for={`${p}travellers`} class="mb-1.5 block text-sm font-semibold text-forest">
+                  Number of travellers <span class="font-normal text-pine/70">(optional)</span>
+                </label>
+                <input id={`${p}travellers`} name="travellers" type="number" inputmode="numeric" min="1" max="60" placeholder="e.g. 4" class="vy-input" />
+              </div>
             </div>
           )
         }
@@ -161,7 +198,7 @@ const interestLabels: Record<(typeof journeyTypes)[number], string> = {
 
         <div>
           <label for={`${p}message`} class="mb-1.5 block text-sm font-semibold text-forest">
-            {compact ? "A note" : "Anything we should know?"} <span class="font-normal text-pine/70">(optional)</span>
+            {compact ? "A note" : variant === "destination-interest" ? "Message" : "Anything we should know?"} <span class="font-normal text-pine/70">(optional)</span>
           </label>
           {
             compact ? (

@@ -1,75 +1,325 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHeader from "../../components/PageHeader.astro";
-import JourneyCard from "../../components/JourneyCard.astro";
-import FilterBar from "../../components/FilterBar.astro";
 import InquiryForm from "../../components/InquiryForm.astro";
 import { guardPage } from "../../lib/guard";
-import { getEnabledJourneys, uniqueSorted } from "../../lib/journeys";
+import {
+  destinationNote,
+  firstJourney,
+  futureDestinationLabel,
+  futureDestinations,
+  hostedExperience,
+  interestDestinationOptions,
+  regions,
+} from "../../data/destinations";
 
 const blocked = guardPage(Astro, "journeys");
 if (blocked) return blocked;
 
-const journeys = await getEnabledJourneys();
-const types = uniqueSorted(journeys.map((j) => j.data.journeyType));
-const durations = uniqueSorted(journeys.map((j) => j.data.durationLabel));
-const themes = uniqueSorted(journeys.map((j) => j.data.theme));
-const statuses = uniqueSorted(journeys.map((j) => j.data.status));
+const why = [
+  {
+    title: "Comfortable Stays",
+    body: "Thoughtfully selected accommodation and relaxing surroundings.",
+    icon: "M3 18v-7a2 2 0 012-2h14a2 2 0 012 2v7M3 18h18M3 14h18M7 9V6a1 1 0 011-1h8a1 1 0 011 1v3",
+  },
+  {
+    title: "Experiences Worth Enjoying",
+    body: "Interesting sightseeing, local food, nature, culture and activities.",
+    icon: "M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z",
+  },
+  {
+    title: "A Host Along the Way",
+    body: "A dedicated coordinator accompanies every journey.",
+    icon: "M16 19v-1.5a3.5 3.5 0 00-3.5-3.5h-5A3.5 3.5 0 004 17.5V19M10 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM20 19v-1.5a3.5 3.5 0 00-2.5-3.35M15.5 4.15a3.5 3.5 0 010 6.7",
+  },
+  {
+    title: "Relaxed, Not Boring",
+    body: "A balanced itinerary with exploration, group activities and personal time.",
+    icon: "M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4M12 8a4 4 0 100 8 4 4 0 000-8z",
+  },
+];
+
+const steps = [
+  { title: "Settle In", body: "Comfortable stays and a relaxed beginning." },
+  { title: "Explore", body: "Sightseeing, interesting discoveries and local experiences." },
+  { title: "Enjoy Together", body: "Good food, activities, conversations and shared memories." },
+  { title: "Unwind", body: "Personal time, peaceful surroundings and relaxation." },
+];
+
+const regionLabel = Object.fromEntries(regions.map((r) => [r.key, r.label]));
+const counts = Object.fromEntries(
+  regions.map((r) => [r.key, futureDestinations.filter((d) => d.region === r.key).length]),
+);
 ---
 
 <BaseLayout
-  title="Journeys | ViharYatra"
-  description="Browse ViharYatra journeys: retreats, couple and honeymoon trips, teenager trips and family or custom journeys. Filter by type, duration, theme and status."
+  title="Curated Slow Travel Journeys from Hyderabad | ViharYatra"
+  description="Discover thoughtfully curated, host-led travel journeys with ViharYatra. Explore nature escapes, plantation stays, regional food and meaningful experiences across India."
 >
+  <!-- A. Hero -->
   <PageHeader
     eyebrow="Journeys"
-    title="Find a journey that fits your pace"
-    lead="Filter by who is travelling, how long you have, what you love and where a journey stands right now."
-  />
+    title="Journeys That Feel Like a Holiday, Not a Checklist."
+    lead="Discover thoughtfully curated destinations, comfortable stays, memorable experiences and good food. Enjoy exploring without rushing, relaxing without getting bored and experiencing every destination with a friendly ViharYatra host accompanying your journey."
+  >
+    <p class="mt-6 font-serif text-2xl italic text-forest sm:text-3xl">Explore more. Rush less. Enjoy every moment.</p>
+    <div class="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+      <a href="#destinations" class="vy-btn !w-auto">Explore Destinations</a>
+      <a
+        href="#destination-interest"
+        class="inline-flex min-h-[3.25rem] items-center justify-center rounded-full border border-forest/30 px-7 font-semibold text-forest transition-colors hover:border-terracotta hover:text-terracotta-dark"
+      >
+        Plan Your Getaway
+      </a>
+    </div>
+  </PageHeader>
 
-  <section class="py-14 md:py-20">
+  <!-- B. Why ViharYatra -->
+  <section class="py-16 md:py-24">
     <div class="mx-auto max-w-6xl px-5 sm:px-8">
-      {
-        journeys.length > 0 ? (
-          <>
-            <FilterBar types={types} durations={durations} themes={themes} statuses={statuses} />
-            <ul class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {journeys.map((j) => (
-                <li data-journey-item>
-                  <JourneyCard journey={j} filterable />
-                </li>
-              ))}
-            </ul>
-            <p id="filter-empty" class="vy-card mx-auto mt-10 hidden max-w-xl p-8 text-center text-pine">
-              No journeys match those filters yet. Try clearing a filter, or tell us what you have in mind below.
-            </p>
-          </>
-        ) : (
-          <p class="vy-card mx-auto max-w-xl p-8 text-center text-pine">
-            Our journeys are being curated. Tell us what you are looking for below and we will be in touch first.
-          </p>
-        )
-      }
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="vy-eyebrow">Why ViharYatra?</p>
+        <h2 class="mt-4 text-3xl font-semibold sm:text-4xl md:text-5xl">Relaxed by design. Engaging by nature. Hosted with care.</h2>
+      </div>
+      <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          why.map((w) => (
+            <li class="vy-card p-7 transition-transform duration-300 hover:-translate-y-1">
+              <div class="flex h-12 w-12 items-center justify-center rounded-full bg-sand text-terracotta ring-1 ring-stone-border">
+                <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d={w.icon} />
+                </svg>
+              </div>
+              <h3 class="mt-5 text-2xl font-semibold">{w.title}</h3>
+              <p class="mt-3 text-pine">{w.body}</p>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 
-  <section class="border-t border-stone-border/70 bg-white/40 px-5 py-20 sm:px-8 md:py-24" id="destination-interest">
+  <!-- C. First journey in planning -->
+  <section class="border-y border-stone-border/70 bg-white/40 py-16 md:py-24" aria-labelledby="first-journey-title">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8">
+      <div class="vy-card overflow-hidden lg:grid lg:grid-cols-2">
+        <div class="relative">
+          <Image
+            src={firstJourney.image}
+            alt={firstJourney.imageAlt}
+            widths={[480, 720, 960, 1200]}
+            sizes="(min-width: 1024px) 36rem, 100vw"
+            loading="lazy"
+            class="aspect-[4/3] h-full w-full object-cover lg:aspect-auto lg:min-h-[28rem]"
+          />
+          <span class="absolute left-4 top-4 rounded-full bg-terracotta px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-white shadow">
+            {firstJourney.badge}
+          </span>
+        </div>
+        <div class="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
+          <p class="vy-eyebrow">{firstJourney.location}</p>
+          <h2 id="first-journey-title" class="mt-3 text-3xl font-semibold sm:text-4xl md:text-5xl">{firstJourney.title}</h2>
+          <p class="mt-5 text-[1.05rem] leading-relaxed text-pine">{firstJourney.description}</p>
+          <p class="mt-4 leading-relaxed text-pine">{firstJourney.planning}</p>
+          <p class="mt-6 inline-flex w-fit items-center gap-2 rounded-full border border-stone-border bg-sand px-4 py-1.5 text-sm font-semibold text-forest">
+            <span class="h-2 w-2 rounded-full bg-terracotta" aria-hidden="true"></span>
+            {firstJourney.status}
+          </p>
+          <div class="mt-8">
+            <a href="#destination-interest" data-interest={firstJourney.name} class="vy-btn !w-auto">Register Your Interest</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- D. Explore destinations across India -->
+  <section id="destinations" class="scroll-mt-20 py-16 md:py-24">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="vy-eyebrow">Explore Destinations Across India</p>
+        <h2 class="mt-4 text-3xl font-semibold sm:text-4xl md:text-5xl">Beautiful Places. Memorable Experiences.</h2>
+      </div>
+
+      <div id="region-filters" role="group" aria-label="Filter destinations by region" class="mt-10 flex flex-wrap justify-center gap-3">
+        <button type="button" data-region-filter="all" aria-pressed="true" class="vy-chip">All Destinations</button>
+        {
+          regions.map((r) => (
+            <button type="button" data-region-filter={r.key} aria-pressed="false" class="vy-chip">
+              {r.label}
+            </button>
+          ))
+        }
+      </div>
+      <p id="region-count" class="mt-5 text-center text-sm text-pine" aria-live="polite">
+        Showing {futureDestinations.length} destination ideas
+      </p>
+
+      <ul class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          futureDestinations.map((d) => (
+            <li data-destination-item data-region={d.region}>
+              <article class="vy-card group flex h-full flex-col overflow-hidden transition-shadow duration-300 hover:shadow-[0_22px_44px_-26px_rgba(30,63,50,0.45)]">
+                <div class="relative overflow-hidden">
+                  <Image
+                    src={d.image}
+                    alt={d.imageAlt}
+                    widths={[360, 540, 720, 960]}
+                    sizes="(min-width: 1024px) 24rem, (min-width: 640px) 50vw, 100vw"
+                    loading="lazy"
+                    class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <span class="absolute left-3 top-3 rounded-full bg-sand/95 px-3 py-1 text-xs font-semibold text-forest ring-1 ring-stone-border">
+                    {regionLabel[d.region]}
+                  </span>
+                </div>
+                <div class="flex flex-1 flex-col p-6">
+                  <p class="vy-eyebrow !text-[0.7rem]">{d.location}</p>
+                  <h3 class="mt-2 text-2xl font-semibold">{d.name}: {d.title}</h3>
+                  <p class="mt-3 text-pine">{d.description}</p>
+                  <ul class="mt-4 flex flex-wrap gap-2" aria-label="Experiences">
+                    {d.tags.map((t) => (
+                      <li class="rounded-full border border-stone-border bg-sand px-3 py-1 text-xs font-medium text-forest">{t}</li>
+                    ))}
+                  </ul>
+                  <div class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-6">
+                    <span class="rounded-full bg-stone px-3 py-1 text-xs font-semibold text-pine ring-1 ring-stone-border">
+                      {futureDestinationLabel}
+                    </span>
+                    <a
+                      href="#destination-interest"
+                      data-interest={d.name}
+                      aria-label={`Register interest in ${d.name}`}
+                      class="font-semibold text-terracotta underline decoration-terracotta/40 underline-offset-4 hover:text-terracotta-dark"
+                    >
+                      Register Interest &rarr;
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="mt-12 text-center text-sm text-pine">{destinationNote}</p>
+    </div>
+  </section>
+
+  <!-- E. Our travel experience -->
+  <section class="bg-forest py-16 md:py-24">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8">
+      <div class="grid items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
+        <Image
+          src={hostedExperience.image}
+          alt={hostedExperience.alt}
+          widths={[480, 720, 960]}
+          sizes="(min-width: 1024px) 28rem, 100vw"
+          loading="lazy"
+          class="mx-auto aspect-[4/3] w-full max-w-xl rounded-[1.5rem] border border-sand/20 object-cover lg:aspect-[4/5]"
+        />
+        <div>
+          <p class="vy-eyebrow !text-[#F0C48F]">Our Travel Experience</p>
+          <h2 class="mt-4 text-3xl font-semibold !text-sand sm:text-4xl md:text-5xl">Every Journey Has a Little Bit of Everything.</h2>
+          <ol class="mt-8 grid gap-4 sm:grid-cols-2">
+            {
+              steps.map((s, i) => (
+                <li class="rounded-[1.25rem] border border-sand/15 bg-sand/5 p-5">
+                  <p class="font-serif text-3xl text-terracotta" aria-hidden="true">{String(i + 1).padStart(2, "0")}</p>
+                  <h3 class="mt-1 text-xl font-semibold !text-sand">{s.title}</h3>
+                  <p class="mt-2 text-[0.97rem] text-[#C5D3C9]">{s.body}</p>
+                </li>
+              ))
+            }
+          </ol>
+          <p class="mt-8 border-l-2 border-terracotta pl-4 text-[1.05rem] text-sand">
+            A ViharYatra host accompanies every journey to coordinate, connect and make the experience enjoyable.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- F. Destination interest form -->
+  <section id="destination-interest" class="scroll-mt-20 px-5 py-16 sm:px-8 md:py-24">
     <div class="mx-auto mb-10 max-w-2xl text-center">
-      <p class="vy-eyebrow">Upcoming Destination Interest</p>
-      <h2 class="mt-4 text-4xl font-semibold sm:text-5xl">Somewhere new calling you?</h2>
+      <p class="vy-eyebrow">Destination Interest</p>
+      <h2 class="mt-4 text-3xl font-semibold sm:text-4xl md:text-5xl">Where Would You Love to Travel Next?</h2>
       <p class="mt-5 text-pine">
-        We are adding new destinations, from nearby hills and coasts to farther domestic and international journeys.
-        Tell us where you would love to slow down and we will let you know as plans take shape.
+        We are building our collection of hosted journeys and would love to know which destinations interest you.
       </p>
     </div>
     <InquiryForm
       id="destination-interest-form"
       variant="destination-interest"
-      heading="Tell us where you would go"
-      intro="Your interest helps us decide which journeys to curate next."
-      buttonLabel="Share my interest"
+      destinationOptions={interestDestinationOptions}
+      heading="Register your interest"
+      intro="Tell us where you would like to go. Nothing is booked or charged, and we reply personally on WhatsApp."
+      buttonLabel="Register Interest"
       successTitle="Noted, thank you"
       successBody="We will write to you on WhatsApp as plans for new destinations take shape."
     />
   </section>
 </BaseLayout>
+
+<style is:global>
+  .vy-chip {
+    min-height: 2.9rem;
+    padding: 0.55rem 1.4rem;
+    border-radius: 999px;
+    border: 1px solid var(--vy-border);
+    background-color: var(--vy-surface);
+    color: var(--vy-heading);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+  .vy-chip:hover {
+    border-color: var(--vy-accent);
+  }
+  .vy-chip[aria-pressed="true"] {
+    background-color: var(--vy-heading);
+    border-color: var(--vy-heading);
+    color: #fff;
+  }
+</style>
+
+<script>
+  // Regional filter
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-region-filter]"));
+  const items = Array.from(document.querySelectorAll<HTMLElement>("[data-destination-item]"));
+  const countEl = document.getElementById("region-count");
+
+  const applyRegion = (key: string, updateUrl = true) => {
+    let shown = 0;
+    items.forEach((el) => {
+      const ok = key === "all" || el.dataset.region === key;
+      el.hidden = !ok;
+      if (ok) shown++;
+    });
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.regionFilter === key)));
+    if (countEl) countEl.textContent = `Showing ${shown} destination idea${shown === 1 ? "" : "s"}`;
+    if (updateUrl) {
+      const url = new URL(location.href);
+      key === "all" ? url.searchParams.delete("region") : url.searchParams.set("region", key);
+      history.replaceState(null, "", url.pathname + url.search + url.hash);
+    }
+  };
+
+  buttons.forEach((b) => b.addEventListener("click", () => applyRegion(b.dataset.regionFilter ?? "all")));
+  const initial = new URLSearchParams(location.search).get("region");
+  if (initial && buttons.some((b) => b.dataset.regionFilter === initial)) applyRegion(initial, false);
+
+  // Register Interest: preselect the destination in the form, then let the anchor scroll to it
+  const select = document.getElementById("destination-interest-form-destination") as HTMLSelectElement | null;
+  const preselect = (name: string | null | undefined) => {
+    if (!select || !name) return;
+    const match = Array.from(select.options).find((o) => o.value === name);
+    if (match) select.value = name;
+  };
+  document.querySelectorAll<HTMLAnchorElement>("a[data-interest]").forEach((a) => {
+    a.addEventListener("click", () => preselect(a.dataset.interest));
+  });
+  preselect(new URLSearchParams(location.search).get("destination"));
+</script>

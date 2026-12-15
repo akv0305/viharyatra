@@ -1,211 +1,339 @@
 ---
 import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import JourneyCard from "../components/JourneyCard.astro";
 import InquiryForm from "../components/InquiryForm.astro";
-import heroPhoto from "../assets/photos/hero.jpg";
-import { getFeaturedJourneys } from "../lib/journeys";
-import { journeyTypeLabels } from "../data/journeyMeta";
-import { pageHref } from "../data/siteConfig";
+import { featuredEscape } from "../data/featuredEscape";
+import { isPageEnabled, pageHref } from "../data/siteConfig";
 
-const featured = await getFeaturedJourneys(3);
+import heroImg from "../assets/photos/experiences/hosted-experiences-hero.jpg";
+import natureImg from "../assets/photos/experiences/nature-outdoors.jpg";
+import foodImg from "../assets/photos/experiences/food-local-flavours.jpg";
+import gamesImg from "../assets/photos/experiences/games-shared-moments.jpg";
+import hostImg from "../assets/photos/experiences/host-viharyatra.jpg";
+
+// Every link falls back safely if its page is switched off in siteConfig.ts.
 const journeysHref = pageHref("journeys", "/#inquiry");
 const experiencesHref = pageHref("experiences", "/#inquiry");
-const philosophyHref = pageHref("philosophy", "/#standard");
-const customTripHref = pageHref("contact", "/#inquiry");
+const philosophyHref = pageHref("philosophy", "/#difference");
 
-const standard = [
-  { title: "One base, no rushing", body: "We favour a single quiet stay over daily packing. Unpack once, and let the place do the work." },
-  { title: "Fewer things, done well", body: "Mornings, afternoons and evenings have a gentle flow, not a checklist. There is always room to simply sit." },
-  { title: "Small, personal groups", body: "Journeys stay small enough that you are known by name and that nobody is ever herded." },
-  { title: "Comfortable transport", body: "Arriving should be restful too. Every journey includes comfortable transport and unhurried travel days." },
+// "Register Your Interest" reuses the destination form on /journeys, which preselects ?destination=
+const interestHref = isPageEnabled("journeys")
+  ? `/journeys?destination=${encodeURIComponent(featuredEscape.interestName)}#destination-interest`
+  : "/#inquiry";
+const exploreHref = featuredEscape.exploreHref ?? journeysHref;
+
+const difference = [
+  {
+    title: "A Host on Every Journey",
+    body: "A friendly ViharYatra coordinator accompanies the group, helping organise experiences, coordinate arrangements and bring travellers together.",
+    icon: "M16 19v-1.5a3.5 3.5 0 00-3.5-3.5h-5A3.5 3.5 0 004 17.5V19M10 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM20 19v-1.5a3.5 3.5 0 00-2.5-3.35M15.5 4.15a3.5 3.5 0 010 6.7",
+  },
+  {
+    title: "Comfort Comes First",
+    body: "Thoughtfully selected accommodation, good food and comfortable travel arrangements are important parts of every journey.",
+    icon: "M3 18v-7a2 2 0 012-2h14a2 2 0 012 2v7M3 18h18M3 14h18M7 9V6a1 1 0 011-1h8a1 1 0 011 1v3",
+  },
+  {
+    title: "Experiences Worth Enjoying",
+    body: "Discover local culture, nature, food, workshops, sightseeing and enjoyable destination activities.",
+    icon: "M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z",
+  },
+  {
+    title: "Relaxed, Never Boring",
+    body: "We balance exploration, group activities and personal time, without exhausting schedules or excessive idle hours.",
+    icon: "M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4M12 8a4 4 0 100 8 4 4 0 000-8z",
+  },
 ];
 
-const approach = [
+const moments = [
   {
-    title: "Food that feels good",
-    body: "Fresh regional meals made with seasonal produce, unpolished millets, cold-pressed oils and light, home-style spices, cooked under our kitchen supervision.",
-    icon: "M4 11h16a8 8 0 01-16 0zM8 7c0-1.5 1-1.5 1-3M12 7c0-1.5 1-1.5 1-3M16 7c0-1.5 1-1.5 1-3",
+    title: "Explore Nature",
+    body: "Discover beautiful landscapes, plantation walks, scenic viewpoints and the natural charm of every destination.",
+    image: natureImg,
+    alt: "A small group of travellers walking a path between coffee plants in dappled forest light",
   },
   {
-    title: "Gentle wellness",
-    body: "Easy morning yoga, guided breathing, traditional oil therapies and plenty of unscheduled rest. Wellness here means being unhurried.",
-    icon: "M12 21c-4-3-7-6-7-10a7 7 0 0114 0c0 4-3 7-7 10zM12 8v6M9.5 11h5",
+    title: "Enjoy Local Flavours",
+    body: "Savour regional cuisine, discover local specialities and make good food a memorable part of your journey.",
+    image: foodImg,
+    alt: "A banana-leaf meal of regional dishes laid out in front of people seated at a low table",
   },
   {
-    title: "Craft, culture, stories",
-    body: "Hands-on time with local artisans, uncrowded heritage places and warm, unplugged evenings with good company.",
-    icon: "M5 21c0-6 3-8 7-8s7 2 7 8M8 9a4 4 0 118 0c0 2-1.5 4-4 4s-4-2-4-4z",
+    title: "Share Good Moments",
+    body: "Enjoy fun activities, conversations, creative experiences and the simple pleasure of travelling together.",
+    image: gamesImg,
+    alt: "Friends laughing around a carrom board by lantern light in an evening garden",
   },
 ];
 
-const formats = [
-  { key: "retreat", body: "Restorative stays focused on nature, wellness and food." },
-  { key: "couple-honeymoon", body: "Private, peaceful time for two. Honeymoons and anniversaries welcome." },
-  { key: "teenager", body: "Screen-light, hands-on trips that let teenagers breathe, explore and connect." },
-  { key: "family-custom", body: "Families, friend groups and custom circles, shaped around who is travelling." },
-] as const;
+const hostPoints = [
+  "Personal coordination throughout the journey.",
+  "Help with daily plans and experiences.",
+  "Opportunities for travellers to connect.",
+  "Assistance with everyday travel arrangements.",
+];
+
+const rhythm = [
+  {
+    title: "Explore",
+    body: "Enjoy the destination through sightseeing, nature, culture and local experiences.",
+    icon: "M12 21a9 9 0 100-18 9 9 0 000 18zM15.5 8.5l-2 5-5 2 2-5z",
+  },
+  {
+    title: "Enjoy Together",
+    body: "Share good food, activities, conversations and memorable group moments.",
+    icon: "M16 19v-1.5a3.5 3.5 0 00-3.5-3.5h-5A3.5 3.5 0 004 17.5V19M10 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM20 19v-1.5a3.5 3.5 0 00-2.5-3.35M15.5 4.15a3.5 3.5 0 010 6.7",
+  },
+  {
+    title: "Unwind",
+    body: "Return to comfortable surroundings, enjoy some personal time and recharge for the next day.",
+    icon: "M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z",
+  },
+];
+
+const outlineBtn =
+  "inline-flex min-h-[3.25rem] items-center justify-center rounded-full border border-forest/30 px-7 font-semibold text-forest transition-colors hover:border-terracotta hover:text-terracotta-dark";
+const textLink =
+  "font-semibold text-terracotta underline decoration-terracotta/40 underline-offset-4 hover:text-terracotta-dark";
 ---
 
-<BaseLayout>
-  <!-- Hero: 2-column editorial -->
+<BaseLayout
+  title="Host-Led Small Group Holidays from Hyderabad | ViharYatra"
+  description="Discover thoughtfully hosted small-group holidays with ViharYatra. Enjoy comfortable stays, regional food, memorable experiences and relaxed travel across India."
+>
+  <!-- 1. Hero -->
   <section class="relative overflow-hidden">
-    <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-10 sm:px-8 md:pb-24 md:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+    <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-10 sm:px-8 md:pb-24 md:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
       <div class="text-center lg:text-left">
-        <p class="vy-eyebrow">ViharYatra &bull; Travel Slow. Explore More.</p>
-        <h1 class="mt-5 text-4xl font-semibold leading-[1.08] sm:text-5xl md:text-6xl">
-          Unhurried journeys, for every kind of traveller.
+        <p class="vy-eyebrow">Host-Led Small-Group Journeys from Hyderabad</p>
+        <h1 class="mt-5 text-4xl font-semibold leading-[1.08] sm:text-5xl lg:text-[3.3rem]">
+          <span class="block">A Better Kind of Getaway.</span>
+          <span class="mt-1 block">Relaxed, Engaging and Thoughtfully Hosted.</span>
         </h1>
         <p class="mx-auto mt-6 max-w-xl text-[1.05rem] leading-relaxed text-pine md:text-lg lg:mx-0">
-          Quiet retreats, couple and honeymoon escapes, teenager trips and family circles, with fresh home-style food
-          and comfortable transport, and days that are never rushed.
+          Discover beautiful places, enjoy comfortable stays and good food, and make time for experiences worth
+          remembering.
         </p>
-        <div class="mt-9 flex flex-col items-center gap-4 sm:flex-row sm:justify-center lg:justify-start">
+        <p class="mx-auto mt-4 max-w-xl leading-relaxed text-pine lg:mx-0">
+          Every ViharYatra journey comes with a friendly host, bringing the right balance of exploration, memorable
+          group moments and relaxation.
+        </p>
+        <p class="mt-6 font-serif text-2xl italic text-forest sm:text-3xl">Travel Slow. Explore More.</p>
+        <div class="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center lg:justify-start">
           <a href={journeysHref} class="vy-btn !w-auto">Explore Journeys</a>
-          <a
-            href={customTripHref}
-            class="font-semibold text-terracotta underline decoration-terracotta/40 underline-offset-4 hover:text-terracotta-dark"
-          >
-            Plan a Custom Trip &rarr;
-          </a>
+          <a href={experiencesHref} class={outlineBtn}>Discover Experiences</a>
         </div>
       </div>
 
-      <div class="relative mx-auto w-full max-w-md lg:max-w-none">
-        <!-- warm offset frame -->
-        <div class="absolute -bottom-4 -right-4 h-full w-full rounded-[1.75rem] border border-stone-border bg-stone" aria-hidden="true"></div>
-        <Image
-          src={heroPhoto}
-          alt="A quiet veranda at a private plantation estate at sunrise, with cane chairs, a tea set and mist over the hills"
-          widths={[480, 720, 960, 1200]}
-          sizes="(min-width: 1024px) 34rem, (min-width: 448px) 28rem, 100vw"
-          loading="eager"
-          fetchpriority="high"
-          class="relative aspect-[4/5] w-full rounded-[1.75rem] border border-stone-border object-cover shadow-[0_24px_50px_-28px_rgba(30,63,50,0.55)]"
-        />
-      </div>
+      <Image
+        src={heroImg}
+        alt="A mixed group of travellers sharing tea and snacks and chatting on a garden lawn outside a plantation homestay"
+        widths={[480, 720, 960, 1200]}
+        sizes="(min-width: 1024px) 34rem, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="mx-auto aspect-[4/3] w-full max-w-xl rounded-[1.75rem] border border-stone-border object-cover shadow-[0_22px_44px_-30px_rgba(30,63,50,0.5)] lg:max-w-none"
+      />
     </div>
   </section>
 
-  <!-- Slow-Travel Standard -->
-  <section id="standard" class="border-y border-stone-border/70 bg-white/40 py-20 md:py-28">
+  <!-- 2. The ViharYatra Difference -->
+  <section id="difference" class="scroll-mt-20 border-y border-stone-border/70 bg-white/40 py-16 md:py-24">
     <div class="mx-auto max-w-6xl px-5 sm:px-8">
-      <div class="mx-auto max-w-2xl text-center">
-        <p class="vy-eyebrow">The Slow-Travel Standard</p>
-        <h2 class="mt-4 text-4xl font-semibold sm:text-5xl">A different rhythm of travel</h2>
-        <p class="mt-5 text-pine">Four promises we hold every journey to, whatever the destination, season or group.</p>
+      <div class="mx-auto max-w-3xl text-center">
+        <p class="vy-eyebrow">The ViharYatra Difference</p>
+        <h2 class="mt-4 text-3xl font-semibold sm:text-4xl md:text-5xl">Not a Packed Holiday. Not an Idle Stay. Just the Right Balance.</h2>
+        <p class="mt-5 text-[1.05rem] leading-relaxed text-pine">
+          We believe the best holidays offer a little bit of everything. Interesting places to explore, comfortable
+          stays, memorable meals, enjoyable activities and enough time to unwind.
+        </p>
       </div>
-      <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {
-          standard.map((s, i) => (
-            <article class="vy-card p-7">
-              <p class="font-serif text-5xl font-medium text-terracotta/80" aria-hidden="true">{String(i + 1).padStart(2, "0")}</p>
-              <h3 class="mt-3 text-2xl font-semibold">{s.title}</h3>
-              <p class="mt-3 text-pine">{s.body}</p>
-            </article>
-          ))
-        }
-      </div>
-      <p class="mt-10 text-center">
-        <a href={philosophyHref} class="font-semibold text-terracotta underline decoration-terracotta/40 underline-offset-4 hover:text-terracotta-dark">
-          Read our philosophy &rarr;
-        </a>
-      </p>
-    </div>
-  </section>
-
-  <!-- Featured / upcoming journeys: 3 equal columns -->
-  <section class="py-20 md:py-28">
-    <div class="mx-auto max-w-6xl px-5 sm:px-8">
-      <div class="mx-auto max-w-2xl text-center">
-        <p class="vy-eyebrow">Featured &amp; Upcoming</p>
-        <h2 class="mt-4 text-4xl font-semibold sm:text-5xl">Journeys we are shaping</h2>
-      </div>
-      {
-        featured.length > 0 ? (
-          <ul class="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {featured.map((j) => (
-              <li>
-                <JourneyCard journey={j} />
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p class="vy-card mx-auto mt-12 max-w-xl p-8 text-center text-pine">
-            Our first journeys are being curated right now. Leave your details below and we will invite you first.
-          </p>
-        )
-      }
-      <p class="mt-10 text-center">
-        <a href={journeysHref} class="font-semibold text-terracotta underline decoration-terracotta/40 underline-offset-4 hover:text-terracotta-dark">
-          See all journeys &rarr;
-        </a>
-      </p>
-    </div>
-  </section>
-
-  <!-- Culinary & Wellness: deep forest contrast band -->
-  <section class="bg-forest py-20 md:py-28">
-    <div class="mx-auto max-w-6xl px-5 sm:px-8">
-      <div class="mx-auto max-w-2xl text-center">
-        <p class="vy-eyebrow !text-[#F0C48F]">Culinary &amp; Wellness Approach</p>
-        <h2 class="mt-4 text-4xl font-semibold !text-sand sm:text-5xl">Eat well. Rest well. Feel well.</h2>
-        <span class="mx-auto mt-6 block h-0.5 w-14 rounded-full bg-terracotta" aria-hidden="true"></span>
-      </div>
-      <div class="mt-14 grid gap-6 md:grid-cols-3">
-        {
-          approach.map((a) => (
-            <article class="rounded-[1.25rem] border border-sand/15 bg-sand/5 p-7 sm:p-8">
-              <div class="flex h-12 w-12 items-center justify-center rounded-full border border-terracotta/70 text-terracotta">
+          difference.map((d) => (
+            <li class="vy-card p-7 transition-transform duration-300 hover:-translate-y-1">
+              <div class="flex h-12 w-12 items-center justify-center rounded-full bg-sand text-terracotta ring-1 ring-stone-border">
                 <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d={a.icon} />
+                  <path d={d.icon} />
                 </svg>
               </div>
-              <h3 class="mt-5 text-2xl font-semibold !text-sand">{a.title}</h3>
-              <p class="mt-3 text-[#C5D3C9]">{a.body}</p>
-            </article>
+              <h3 class="mt-5 text-2xl font-semibold">{d.title}</h3>
+              <p class="mt-3 text-pine">{d.body}</p>
+            </li>
           ))
         }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. A ViharYatra Pick: Featured Escape (content lives in src/data/featuredEscape.ts) -->
+  <section class="py-16 md:py-24" aria-labelledby="featured-escape-title">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="vy-eyebrow">{featuredEscape.eyebrow}</p>
+        <h2 id="featured-escape-title" class="mt-4 text-3xl font-semibold sm:text-4xl md:text-5xl">{featuredEscape.heading}</h2>
+      </div>
+
+      <div class="vy-card mt-12 overflow-hidden lg:grid lg:grid-cols-2">
+        <div class="relative">
+          <Image
+            src={featuredEscape.image}
+            alt={featuredEscape.imageAlt}
+            widths={[480, 720, 960, 1200]}
+            sizes="(min-width: 1024px) 36rem, 100vw"
+            loading="lazy"
+            class="aspect-[4/3] h-full w-full object-cover lg:aspect-auto lg:min-h-[30rem]"
+          />
+          <span class="absolute left-4 top-4 rounded-full bg-terracotta px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-white shadow">
+            {featuredEscape.badge}
+          </span>
+        </div>
+        <div class="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
+          <p class="vy-eyebrow">{featuredEscape.location}</p>
+          <h3 class="mt-3 text-3xl font-semibold sm:text-4xl md:text-[2.6rem]">{featuredEscape.title}</h3>
+          {
+            featuredEscape.description.map((para, i) => (
+              <p class:list={[i === 0 ? "mt-5 text-[1.05rem]" : "mt-4", "leading-relaxed text-pine"]}>{para}</p>
+            ))
+          }
+          <p class="mt-6 inline-flex w-fit items-center gap-2 rounded-full border border-stone-border bg-sand px-4 py-1.5 text-sm font-semibold text-forest">
+            <span class="h-2 w-2 rounded-full bg-terracotta" aria-hidden="true"></span>
+            {featuredEscape.status}
+          </p>
+          <div class="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+            <a href={exploreHref} class="vy-btn !w-auto">{featuredEscape.exploreLabel}</a>
+            <a href={interestHref} class={textLink}>{featuredEscape.interestLabel} &rarr;</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Multi-format overview -->
-  <section class="py-20 md:py-28">
+  <!-- 4. Experiences that make every journey memorable -->
+  <section class="border-y border-stone-border/70 bg-white/40 py-16 md:py-24">
     <div class="mx-auto max-w-6xl px-5 sm:px-8">
-      <div class="mx-auto max-w-2xl text-center">
-        <p class="vy-eyebrow">Journeys For Every Circle</p>
-        <h2 class="mt-4 text-4xl font-semibold sm:text-5xl">One way of travelling, many ways to gather</h2>
+      <div class="mx-auto max-w-3xl text-center">
+        <p class="vy-eyebrow">Little Things That Make a Holiday Special</p>
+        <h2 class="mt-4 text-3xl font-semibold sm:text-4xl md:text-5xl">Experiences That Make Every Journey Memorable.</h2>
+        <p class="mt-5 text-[1.05rem] leading-relaxed text-pine">
+          Sometimes it is the little things that make a holiday special: a beautiful nature walk, a delicious local
+          meal, discovering a traditional craft or sharing a fun evening with fellow travellers.
+        </p>
       </div>
-      <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <ul class="mt-12 grid gap-6 md:grid-cols-3">
         {
-          formats.map((f) => (
-            <article class="vy-card p-7">
-              <h3 class="text-2xl font-semibold">{journeyTypeLabels[f.key]}</h3>
-              <p class="mt-3 text-pine">{f.body}</p>
-            </article>
+          moments.map((m) => (
+            <li>
+              <article class="group h-full">
+                <div class="overflow-hidden rounded-[1.5rem] border border-stone-border">
+                  <Image
+                    src={m.image}
+                    alt={m.alt}
+                    widths={[360, 540, 720, 960]}
+                    sizes="(min-width: 768px) 24rem, 100vw"
+                    loading="lazy"
+                    class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105 md:aspect-[4/5]"
+                  />
+                </div>
+                <h3 class="mt-5 text-2xl font-semibold sm:text-[1.7rem]">{m.title}</h3>
+                <p class="mt-2 text-pine">{m.body}</p>
+              </article>
+            </li>
           ))
         }
-      </div>
-      <p class="mt-10 text-center">
-        <a href={experiencesHref} class="font-semibold text-terracotta underline decoration-terracotta/40 underline-offset-4 hover:text-terracotta-dark">
-          Explore experiences &rarr;
-        </a>
+      </ul>
+      <p class="mt-12 text-center">
+        <a href={experiencesHref} class={textLink}>Discover All Experiences &rarr;</a>
       </p>
     </div>
   </section>
 
-  <!-- Early access: streamlined 4-field form -->
-  <section class="border-t border-stone-border/70 bg-white/40 px-5 py-20 sm:px-8 md:py-28">
+  <!-- 5. A friendly host comes along -->
+  <section class="bg-forest py-16 md:py-24" aria-labelledby="host-title">
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+      <Image
+        src={hostImg}
+        alt="A ViharYatra host chatting with a small group of travellers in front of a plantation homestay"
+        widths={[480, 720, 960]}
+        sizes="(min-width: 1024px) 28rem, 100vw"
+        loading="lazy"
+        class="mx-auto aspect-[4/3] w-full max-w-xl rounded-[1.5rem] border border-sand/20 object-cover lg:aspect-[4/5]"
+      />
+      <div>
+        <p class="vy-eyebrow !text-[#F0C48F]">A Friendly Host Comes Along</p>
+        <h2 id="host-title" class="mt-4 text-3xl font-semibold !text-sand sm:text-4xl md:text-5xl">A Friendly Host. A Better Travel Experience.</h2>
+        <p class="mt-5 text-[1.05rem] leading-relaxed text-[#C5D3C9]">
+          Every ViharYatra journey comes with a dedicated host who accompanies the group throughout the trip.
+        </p>
+        <p class="mt-4 leading-relaxed text-[#C5D3C9]">
+          From helping everyone settle in and coordinating the day's plans to bringing travellers together through
+          shared activities, our host helps make the entire experience smooth, welcoming and enjoyable.
+        </p>
+        <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+          {
+            hostPoints.map((p) => (
+              <li class="flex gap-3 rounded-[1.25rem] border border-sand/15 bg-sand/5 p-4 text-sand">
+                <svg viewBox="0 0 24 24" class="mt-0.5 h-5 w-5 shrink-0 text-terracotta" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12.5l4.5 4.5L19 7.5" />
+                </svg>
+                <span>{p}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <a href={philosophyHref} class="vy-btn mt-9 !w-auto">Discover the ViharYatra Way</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. The right rhythm -->
+  <section class="py-16 md:py-24">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="vy-eyebrow">The Right Rhythm</p>
+        <h2 class="mt-4 text-3xl font-semibold sm:text-4xl md:text-5xl">Every Day Has Something to Look Forward To.</h2>
+        <p class="mt-5 text-[1.05rem] leading-relaxed text-pine">
+          Our journeys are thoughtfully paced to give you interesting experiences without making you feel rushed.
+        </p>
+      </div>
+
+      <ol class="relative mt-14 grid gap-6 md:grid-cols-3">
+        <span class="absolute left-[16.7%] right-[16.7%] top-[2.6rem] hidden h-px bg-stone-border md:block" aria-hidden="true"></span>
+        {
+          rhythm.map((r, i) => (
+            <li class="relative text-center">
+              <div class="relative mx-auto flex h-[5.2rem] w-[5.2rem] items-center justify-center rounded-full border border-stone-border bg-stone text-terracotta">
+                <svg viewBox="0 0 24 24" class="h-9 w-9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d={r.icon} />
+                </svg>
+                <span class="absolute -right-1 -top-1 flex h-7 w-7 items-center justify-center rounded-full bg-terracotta font-serif text-sm font-semibold text-white" aria-hidden="true">
+                  {i + 1}
+                </span>
+              </div>
+              <h3 class="mt-5 text-2xl font-semibold">{r.title}</h3>
+              <p class="mx-auto mt-2 max-w-xs text-pine">{r.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+
+      <p class="mx-auto mt-14 max-w-3xl border-t border-stone-border pt-8 text-center font-serif text-2xl leading-snug text-forest sm:text-3xl">
+        The idea is simple: never too rushed, never too idle. Just a holiday that feels right.
+      </p>
+    </div>
+  </section>
+
+  <!-- 7. Final enquiry -->
+  <section class="border-t border-stone-border/70 bg-white/40 px-5 py-16 sm:px-8 md:py-24">
     <InquiryForm
       id="inquiry"
       variant="early-access"
       compact
-      heading="Request early access"
-      intro="Leave your details for priority invites as new journeys open. We reply personally on WhatsApp."
-      buttonLabel="Request early access"
-      successTitle="Welcome, you are on the list"
-      successBody="We will reach out on WhatsApp as new journeys open. No rush, good journeys take their time."
+      heading="Your Next Favourite Getaway Starts Here."
+      intro="Tell us what kind of holiday you are looking for. Whether you have a destination in mind or simply want a few enjoyable days away, we'd love to hear from you."
+      buttonLabel="Share My Interest"
+      successTitle="Thank you, we have it"
+      successBody="We will get back to you personally on WhatsApp. No rush, good journeys take their time."
     />
   </section>
 </BaseLayout>

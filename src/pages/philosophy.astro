@@ -1,48 +1,239 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import PageHeader from "../components/PageHeader.astro";
 import { guardPage } from "../lib/guard";
 import { pageHref } from "../data/siteConfig";
+
+// One distinct photograph per section. The hero reuses the hosted-experiences photo
+// (already used on Home and Experiences); the others are used once on this page.
+import heroImg from "../assets/photos/destinations/south-india/chikmagalur.jpg";
+import natureImg from "../assets/photos/experiences/nature-outdoors.jpg";
+import foodImg from "../assets/photos/experiences/food-local-flavours.jpg";
+import gamesImg from "../assets/photos/experiences/games-shared-moments.jpg";
+import hostImg from "../assets/photos/experiences/host-viharyatra.jpg";
+import closingImg from "../assets/photos/experiences/hosted-experiences-hero.jpg";
 
 const blocked = guardPage(Astro, "philosophy");
 if (blocked) return blocked;
 
+const journeysHref = pageHref("journeys", "/#inquiry");
+const experiencesHref = pageHref("experiences", "/#inquiry");
+
 const principles = [
-  { title: "Travel slow", body: "Fewer places, longer stays. We would rather you know one place well than see ten from a window." },
-  { title: "Explore more", body: "Slowing down is how you notice more: the light at dawn, a craftsperson's hands, the taste of a dish cooked the way it has always been." },
-  { title: "Quiet over crowded", body: "We choose private estates, homestays and uncrowded places over noisy, commercial stops." },
-  { title: "Food as care", body: "Fresh, regional, home-style meals made with seasonal ingredients and light spices. Food that leaves you feeling good." },
-  { title: "Rhythm, not checklists", body: "Each day has a gentle morning, afternoon and evening flow, with space to follow your own energy." },
-  { title: "Comfortable transport, always", body: "Getting there should be restful. Every journey includes comfortable transport and sensible, unhurried travel days." },
-  { title: "Open to everyone", body: "Slow travel is not for one age or one kind of traveller. It is for retreats, couples, teenagers, families and any circle that wants to unhurry." },
+  {
+    n: "01",
+    title: "Comfort Is Part of the Journey",
+    body: "A good holiday begins with feeling comfortable. We value thoughtfully selected accommodation, enjoyable food, practical travel arrangements and pleasant surroundings.",
+  },
+  {
+    n: "02",
+    title: "Experiences Over Checklists",
+    body: "We prefer fewer, more meaningful discoveries over rushing through countless sightseeing points. Every destination deserves time to be experienced.",
+  },
+  {
+    n: "03",
+    title: "A Host Makes a Difference",
+    body: "Every journey has a dedicated ViharYatra host. Someone who coordinates the experience, brings travellers together and helps the journey flow comfortably.",
+  },
+  {
+    n: "04",
+    title: "Relaxed Does Not Mean Idle",
+    body: "Our journeys have interesting things to look forward to. Nature, local discoveries, activities, conversations and enough personal time to enjoy the surroundings.",
+  },
+  {
+    n: "05",
+    title: "Good Food and Local Connections",
+    body: "Regional flavours, local culture, interesting people and memorable dining are all part of discovering a destination.",
+  },
+  {
+    n: "06",
+    title: "Small Groups, Shared Memories",
+    body: "Smaller groups make it easier to connect, enjoy shared experiences and travel comfortably while still having room to be yourself.",
+  },
 ];
+
+const comparison = [
+  {
+    key: "packed",
+    title: "Packed Holiday",
+    points: ["Too many attractions.", "Constant travelling.", "Watching the clock.", "Exhausting schedules."],
+  },
+  {
+    key: "idle",
+    title: "Idle Holiday",
+    points: ["Too much unplanned time.", "Limited engagement.", "Few interesting activities.", "Wondering what to do next."],
+  },
+  {
+    key: "vy",
+    title: "The ViharYatra Way",
+    points: ["Thoughtfully balanced experiences.", "Interesting activities.", "Time to explore and relax.", "Memorable moments together."],
+  },
+];
+
+const hostPoints = [
+  "Personal coordination throughout the trip.",
+  "Help with daily plans and experiences.",
+  "Opportunities for travellers to connect.",
+  "Assistance with everyday travel arrangements.",
+];
+
+const planned = [
+  {
+    title: "The Stay",
+    body: "Comfortable, carefully considered accommodation.",
+    icon: "M3 18v-7a2 2 0 012-2h14a2 2 0 012 2v7M3 18h18M3 14h18M7 9V6a1 1 0 011-1h8a1 1 0 011 1v3",
+  },
+  {
+    title: "The Food",
+    body: "Hygienic, enjoyable meals and local flavours.",
+    icon: "M4 11h16a8 8 0 01-16 0zM8 7c0-1.5 1-1.5 1-3M12 7c0-1.5 1-1.5 1-3M16 7c0-1.5 1-1.5 1-3",
+  },
+  {
+    title: "The Experiences",
+    body: "Interesting destination discoveries and activities.",
+    icon: "M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z",
+  },
+  {
+    title: "The Togetherness",
+    body: "A host, shared moments and the freedom to enjoy the holiday.",
+    icon: "M16 19v-1.5a3.5 3.5 0 00-3.5-3.5h-5A3.5 3.5 0 004 17.5V19M10 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM20 19v-1.5a3.5 3.5 0 00-2.5-3.35M15.5 4.15a3.5 3.5 0 010 6.7",
+  },
+];
+
+const outlineBtn =
+  "inline-flex min-h-[3.25rem] items-center justify-center rounded-full border border-forest/30 px-7 font-semibold text-forest transition-colors hover:border-terracotta hover:text-terracotta-dark";
 ---
 
 <BaseLayout
-  title="Philosophy | ViharYatra"
-  description="ViharYatra's slow-travel philosophy: fewer places, longer stays, quiet settings, fresh regional food and comfortable transport."
+  title="Our Travel Philosophy – A Better Way to Travel | ViharYatra"
+  description="Discover the ViharYatra philosophy: host-led small-group travel with comfortable stays, meaningful experiences, good food and the right balance of exploration and relaxation."
 >
-  <PageHeader
-    eyebrow="Philosophy"
-    title="Travel Slow. Explore More."
-    lead="Why we design journeys the way we do, and what you can expect from every one of them."
-  />
+  <!-- 1. Hero: our belief -->
+  <section class="relative overflow-hidden">
+    <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-10 sm:px-8 md:pb-24 md:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
+      <div class="text-center lg:text-left">
+        <p class="vy-eyebrow">Our Philosophy</p>
+        <h1 class="mt-5 text-4xl font-semibold leading-[1.08] sm:text-5xl lg:text-[3.2rem]">A Different Way to Experience Every Journey.</h1>
+        <div class="mx-auto mt-6 max-w-xl space-y-4 text-[1.05rem] leading-relaxed text-pine lg:mx-0">
+          <p>
+            Travel has become a checklist for many people. Visit this place, take that photograph, move to another
+            location and repeat.
+          </p>
+          <p class="font-serif text-2xl text-forest">At ViharYatra, we believe there is a better way.</p>
+          <p>
+            We want people to explore destinations meaningfully, enjoy comfortable stays, discover local flavours,
+            experience interesting activities and spend quality time together.
+          </p>
+          <p>We plan each journey around the experience, not the number of places covered.</p>
+        </div>
+      </div>
 
-  <section class="py-16 md:py-24">
-    <div class="mx-auto max-w-5xl px-5 sm:px-8">
+      <Image
+        src={heroImg}
+        alt="A tiled-roof plantation house among coffee trees and tall forest on a quiet hillside"
+        widths={[480, 720, 960, 1200]}
+        sizes="(min-width: 1024px) 34rem, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="mx-auto aspect-[4/5] w-full max-w-md rounded-[1.75rem] border border-stone-border object-cover shadow-[0_22px_44px_-30px_rgba(30,63,50,0.5)] lg:max-w-none"
+      />
+    </div>
+  </section>
+
+  <!-- 2. Six principles: editorial list with two photographs -->
+  <section class="border-y border-stone-border/70 bg-white/40 py-16 md:py-24">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="vy-eyebrow">Our Six Principles</p>
+        <h2 class="mt-4 text-3xl font-semibold sm:text-4xl md:text-5xl">What We Believe a Good Holiday Needs</h2>
+      </div>
+
+      <div class="mt-14 grid gap-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
+        <ol class="divide-y divide-stone-border">
+          {
+            principles.map((p) => (
+              <li class="grid grid-cols-[3.2rem_1fr] gap-x-4 py-7 first:pt-0 last:pb-0 sm:grid-cols-[4.2rem_1fr] sm:gap-x-6">
+                <span class="font-serif text-4xl font-medium leading-none text-terracotta/80 sm:text-5xl" aria-hidden="true">{p.n}</span>
+                <div>
+                  <h3 class="text-2xl font-semibold sm:text-[1.75rem]">
+                    <span class="sr-only">{p.n}. </span>
+                    {p.title}
+                  </h3>
+                  <p class="mt-2.5 text-[1.02rem] leading-relaxed text-pine">{p.body}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+
+        <div class="hidden gap-6 lg:grid lg:self-start lg:sticky lg:top-28">
+          <Image
+            src={natureImg}
+            alt="A small group of travellers walking a path between coffee plants in dappled forest light"
+            widths={[360, 540, 720]}
+            sizes="22rem"
+            loading="lazy"
+            class="aspect-[4/3] w-full rounded-[1.5rem] border border-stone-border object-cover"
+          />
+          <Image
+            src={foodImg}
+            alt="A banana-leaf meal of regional dishes laid out in front of people seated at a low table"
+            widths={[360, 540, 720]}
+            sizes="22rem"
+            loading="lazy"
+            class="aspect-[4/3] w-full rounded-[1.5rem] border border-stone-border object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Differentiator: three comparison columns -->
+  <section class="py-16 md:py-24" aria-labelledby="balance-title">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8">
       <div class="mx-auto max-w-3xl text-center">
-        <p class="font-serif text-2xl leading-snug text-forest sm:text-3xl">
-          &ldquo;Vihar&rdquo; means to wander at ease. &ldquo;Yatra&rdquo; means journey. Together: a journey taken without hurry.
+        <p class="vy-eyebrow">The Right Balance</p>
+        <h2 id="balance-title" class="mt-4 text-3xl font-semibold sm:text-4xl md:text-5xl">Not Too Rushed. Never Too Idle.</h2>
+        <p class="mt-5 text-[1.05rem] leading-relaxed text-pine">
+          We don't believe that slowing down means doing nothing. We believe it means doing the right things at the right
+          pace.
+        </p>
+        <p class="mt-4 leading-relaxed text-pine">
+          A morning of discovery, a delicious lunch, an interesting afternoon activity and a pleasant evening together.
+          That's the kind of balance we want every journey to offer.
         </p>
       </div>
 
-      <div class="mt-14 grid gap-6 sm:grid-cols-2">
+      <div class="mt-12 grid gap-6 md:grid-cols-3 md:items-stretch">
         {
-          principles.map((p, i) => (
-            <article class="vy-card p-7 sm:p-8">
-              <p class="font-serif text-4xl font-medium text-terracotta/80" aria-hidden="true">{String(i + 1).padStart(2, "0")}</p>
-              <h2 class="mt-2 text-2xl font-semibold sm:text-[1.7rem]">{p.title}</h2>
-              <p class="mt-3 text-pine">{p.body}</p>
+          comparison.map((c) => (
+            <article
+              class:list={[
+                "flex flex-col rounded-[1.5rem] p-7 sm:p-8",
+                c.key === "vy"
+                  ? "bg-forest text-sand shadow-[0_22px_44px_-28px_rgba(30,63,50,0.7)] md:-my-3 md:py-11"
+                  : "border border-stone-border bg-stone/70",
+              ]}
+            >
+              <p class:list={["text-xs font-semibold uppercase tracking-[0.2em]", c.key === "vy" ? "text-[#F0C48F]" : "text-pine/70"]}>
+                {c.key === "vy" ? "Our approach" : "A style of travel"}
+              </p>
+              <h3 class:list={["mt-2 text-2xl font-semibold sm:text-[1.7rem]", c.key === "vy" && "!text-sand"]}>{c.title}</h3>
+              <span class:list={["mt-4 block h-0.5 w-10 rounded-full", c.key === "vy" ? "bg-terracotta" : "bg-stone-border"]} aria-hidden="true"></span>
+              <ul class="mt-5 space-y-3">
+                {c.points.map((p) => (
+                  <li class="flex gap-3">
+                    {c.key === "vy" ? (
+                      <svg viewBox="0 0 24 24" class="mt-1 h-5 w-5 shrink-0 text-terracotta" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12.5l4.5 4.5L19 7.5" />
+                      </svg>
+                    ) : (
+                      <span class="mt-[0.7rem] h-1.5 w-1.5 shrink-0 rounded-full bg-pine/40" aria-hidden="true" />
+                    )}
+                    <span class={c.key === "vy" ? "text-[#E4EBE6]" : "text-pine"}>{p}</span>
+                  </li>
+                ))}
+              </ul>
             </article>
           ))
         }
@@ -50,13 +241,105 @@ const principles = [
     </div>
   </section>
 
-  <section class="border-t border-stone-border/70 bg-white/40 px-5 py-16 text-center sm:px-8">
-    <h2 class="text-3xl font-semibold sm:text-4xl">See the philosophy in practice</h2>
-    <div class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-      <a href={pageHref("journeys", "/#inquiry")} class="vy-btn !w-auto">Explore journeys</a>
-      <a href={pageHref("experiences", "/#inquiry")} class="font-semibold text-terracotta underline decoration-terracotta/40 underline-offset-4 hover:text-terracotta-dark">
-        Browse experiences &rarr;
-      </a>
+  <!-- 4. The human touch -->
+  <section class="border-y border-stone-border/70 bg-white/40 py-16 md:py-24" aria-labelledby="host-title">
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+      <Image
+        src={hostImg}
+        alt="A ViharYatra host chatting with a small group of travellers in front of a plantation homestay"
+        widths={[480, 720, 960]}
+        sizes="(min-width: 1024px) 28rem, 100vw"
+        loading="lazy"
+        class="mx-auto aspect-[4/3] w-full max-w-xl rounded-[1.5rem] border border-stone-border object-cover lg:aspect-[4/5]"
+      />
+      <div>
+        <p class="vy-eyebrow">The Human Touch</p>
+        <h2 id="host-title" class="mt-4 text-3xl font-semibold sm:text-4xl md:text-[2.7rem] md:leading-tight">
+          More Than a Coordinator. Someone Who Brings the Journey Together.
+        </h2>
+        <p class="mt-5 text-[1.05rem] leading-relaxed text-pine">
+          Every ViharYatra trip includes a dedicated host who accompanies the group.
+        </p>
+        <p class="mt-4 leading-relaxed text-pine">
+          Our host helps coordinate arrangements, keeps the day's plans moving, encourages shared activities and makes
+          travellers feel welcome.
+        </p>
+        <p class="mt-4 leading-relaxed text-pine">
+          Whether it is helping everyone settle in, arranging an enjoyable group activity or making sure the experience
+          flows smoothly, the host is an important part of every journey.
+        </p>
+        <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+          {
+            hostPoints.map((p) => (
+              <li class="vy-card flex gap-3 p-4 text-forest">
+                <svg viewBox="0 0 24 24" class="mt-0.5 h-5 w-5 shrink-0 text-terracotta" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12.5l4.5 4.5L19 7.5" />
+                </svg>
+                <span>{p}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. What goes into every journey -->
+  <section class="py-16 md:py-24">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="vy-eyebrow">What Goes Into Every Journey</p>
+        <h2 class="mt-4 text-3xl font-semibold sm:text-4xl md:text-5xl">Thoughtfully Planned. Comfortably Experienced.</h2>
+      </div>
+      <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          planned.map((p) => (
+            <li class="vy-card p-7 transition-transform duration-300 hover:-translate-y-1">
+              <div class="flex h-12 w-12 items-center justify-center rounded-full bg-sand text-terracotta ring-1 ring-stone-border">
+                <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d={p.icon} />
+                </svg>
+              </div>
+              <h3 class="mt-5 text-2xl font-semibold">{p.title}</h3>
+              <p class="mt-3 text-pine">{p.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mx-auto mt-10 max-w-2xl text-center text-sm text-pine">
+        Specific arrangements vary by destination and are confirmed in each journey's final itinerary.
+      </p>
+    </div>
+  </section>
+
+  <!-- 6. Closing statement -->
+  <section class="bg-forest py-16 md:py-24" aria-labelledby="closing-title">
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+      <div class="text-center lg:text-left">
+        <h2 id="closing-title" class="text-3xl font-semibold !text-sand sm:text-4xl md:text-5xl">The Best Journeys Leave You With More Than Photographs.</h2>
+        <p class="mt-5 text-[1.05rem] leading-relaxed text-[#C5D3C9]">
+          They leave you refreshed, connected and full of memories worth carrying home.
+        </p>
+        <p class="mt-3 leading-relaxed text-[#C5D3C9]">That's the experience we want to create at ViharYatra.</p>
+        <p class="mt-6 font-serif text-3xl italic text-[#F0C48F] sm:text-4xl">Travel Slow. Explore More.</p>
+        <div class="mt-9 flex flex-col items-center gap-4 sm:flex-row sm:justify-center lg:justify-start">
+          <a href={journeysHref} class="vy-btn !w-auto">Explore Our Journeys</a>
+          <a
+            href={experiencesHref}
+            class="inline-flex min-h-[3.25rem] items-center justify-center rounded-full border border-sand/40 px-7 font-semibold text-sand transition-colors hover:border-terracotta hover:text-[#F0C48F]"
+          >
+            Discover Our Experiences
+          </a>
+        </div>
+      </div>
+      <Image
+        src={closingImg}
+        alt="A mixed group of travellers sharing tea and snacks and chatting on a garden lawn outside a plantation homestay"
+        widths={[480, 720, 960]}
+        sizes="(min-width: 1024px) 30rem, 100vw"
+        loading="lazy"
+        class="mx-auto aspect-[4/3] w-full max-w-xl rounded-[1.5rem] border border-sand/20 object-cover"
+      />
     </div>
   </section>
 </BaseLayout>

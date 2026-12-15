@@ -1,95 +1,302 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHeader from "../components/PageHeader.astro";
 import { guardPage } from "../lib/guard";
-import { pageHref } from "../data/siteConfig";
+import { isPageEnabled, pageHref } from "../data/siteConfig";
+
+import heroImg from "../assets/photos/experiences/hosted-experiences-hero.jpg";
+import natureImg from "../assets/photos/experiences/nature-outdoors.jpg";
+import foodImg from "../assets/photos/experiences/food-local-flavours.jpg";
+import cultureImg from "../assets/photos/experiences/culture-craft.jpg";
+import wellnessImg from "../assets/photos/experiences/wellness-rejuvenation.jpg";
+import gamesImg from "../assets/photos/experiences/games-shared-moments.jpg";
+import adventureImg from "../assets/photos/experiences/light-adventure.jpg";
+import hostImg from "../assets/photos/experiences/host-viharyatra.jpg";
 
 const blocked = guardPage(Astro, "experiences");
 if (blocked) return blocked;
 
+// Links fall back safely if a page is switched off in siteConfig.ts.
 const journeysHref = pageHref("journeys", "/#inquiry");
+const planHref = isPageEnabled("journeys") ? "/journeys#destination-interest" : pageHref("contact", "/#inquiry");
 
-const experiences = [
+const categories = [
   {
-    id: "retreats",
-    type: "retreat",
-    title: "Retreats",
-    lead: "Restorative stays for rest, nature, wellness and good food.",
-    body: "A single quiet base, gentle morning practice, light regional meals and long unscheduled afternoons. Ideal for individuals, friends, colleagues and anyone who needs to exhale.",
-    points: ["Single-base stays at private estates", "Gentle yoga and breathwork for all levels", "Fresh, home-style regional food"],
+    title: "Nature & Outdoor Discoveries",
+    body: "Coffee and tea plantation walks, scenic viewpoints, waterfalls, easy nature trails, gardens and beautiful landscapes.",
+    image: natureImg,
+    alt: "A small group of travellers walking a path between coffee plants in dappled forest light",
   },
   {
-    id: "couple-honeymoon",
-    type: "couple-honeymoon",
-    title: "Couple & Honeymoon Trips",
-    lead: "Private, peaceful time for two.",
-    body: "Honeymoons, anniversaries or simply a long-overdue pause together. We pick calm, secluded settings and leave the days open so you can set the pace.",
-    points: ["Secluded, quiet settings", "Flexible days with no group schedule", "A candle-lit dinner for two"],
+    title: "Food & Local Flavours",
+    body: "Regional cuisine, local food trails, coffee and tea tasting, cooking demonstrations, traditional dishes and interesting dining experiences.",
+    image: foodImg,
+    alt: "A banana-leaf meal of regional dishes laid out in front of people seated at a low table",
   },
   {
-    id: "teenager",
-    type: "teenager",
-    title: "Teenager Trips",
-    lead: "Screen-light, hands-on and unhurried.",
-    body: "Open-air days, craft and farm experiences, shared meals and real conversation, in small groups where every teenager is known by name. Reassuring for parents, enjoyable for teens.",
-    points: ["Hands-on craft and nature activities", "Small, supervised, friendly groups", "Campfire and acoustic evenings"],
+    title: "Culture, Crafts & Local Connections",
+    body: "Meet local artisans, explore village life, try pottery or traditional crafts, discover heritage and understand local traditions.",
+    image: cultureImg,
+    alt: "Travellers watching and trying pottery with a local artisan at a wheel in a village courtyard",
   },
   {
-    id: "family-custom",
-    type: "family-custom",
-    title: "Family & Custom Journeys",
-    lead: "Your circle, your journey.",
-    body: "Multi-generational families, friend groups, reunions and celebrations. Tell us who is coming and we shape the destination, length and rhythm around them.",
-    points: ["Duration, place and pace shaped around your group", "Comfortable for children through grandparents", "One base, shared time, easy logistics"],
+    title: "Wellness & Rejuvenation",
+    body: "Optional yoga, meditation, breathing practices, relaxation therapies and gentle wellness activities.",
+    image: wellnessImg,
+    alt: "People stretching and practising yoga on mats on a quiet garden lawn",
+  },
+  {
+    title: "Games, Creativity & Shared Moments",
+    body: "Fun group games, quizzes, photography challenges, music, conversations, workshops and small evening gatherings.",
+    image: gamesImg,
+    alt: "Friends laughing around a carrom board by lantern light in an evening garden",
+  },
+  {
+    title: "Light Adventure & Local Activities",
+    body: "Boating, cycling, gentle hikes, guided sightseeing, farm visits and destination-specific outdoor activities.",
+    image: adventureImg,
+    alt: "Two kayaks on a calm hill lake with travellers in life jackets paddling",
+  },
+];
+
+const day = [
+  { time: "Morning", body: "Relaxed breakfast, optional nature walk or yoga." },
+  { time: "Late morning", body: "Plantation visit, sightseeing, workshop or local experience." },
+  { time: "Afternoon", body: "Enjoy lunch and recharge." },
+  { time: "Late afternoon", body: "Choose an activity, explore, play a game or relax." },
+  { time: "Evening", body: "Tea, conversations, group activities or a hosted experience." },
+  { time: "Night", body: "Dinner and unwind." },
+];
+
+const hostPoints = [
+  "One point of coordination throughout the trip.",
+  "Help with daily plans and activity arrangements.",
+  "Opportunities for travellers to connect.",
+  "Support when plans need to be adjusted.",
+];
+
+const faqs = [
+  {
+    q: "Are all these experiences included in every trip?",
+    a: "No. Experiences vary depending on destination, season, available local arrangements and the final itinerary.",
+  },
+  {
+    q: "Do I have to participate in every activity?",
+    a: "Optional activities and participation requirements will be clearly identified in the individual journey itinerary.",
+  },
+  {
+    q: "Will a ViharYatra host accompany the entire journey?",
+    a: "Yes. Every journey includes a dedicated host who accompanies the group and coordinates the overall experience.",
+  },
+  {
+    q: "Can we suggest activities we would like to try?",
+    a: "Absolutely. Traveller suggestions are welcome and considered wherever practical.",
   },
 ];
 ---
 
 <BaseLayout
-  title="Experiences | ViharYatra"
-  description="Retreats, couple and honeymoon trips, teenager trips and family or custom journeys: slow travel formats from ViharYatra."
+  title="Hosted Travel Experiences | ViharYatra"
+  description="From local flavours and nature discoveries to small-group moments and time to unwind, ViharYatra shapes each hosted journey with a thoughtful mix of experiences."
 >
+  <!-- A. Hero -->
   <PageHeader
     eyebrow="Experiences"
-    title="Many ways to travel slowly"
-    lead="The same unhurried approach, shaped for different circles of people."
-  />
+    title="More to Experience. Never Too Much to Do."
+    lead="From local flavours and nature discoveries to small-group moments and time to unwind, we shape each journey with a thoughtful mix of experiences. Your ViharYatra host helps bring everything together, so every day feels enjoyable, not overplanned."
+  >
+    <p class="mt-6 font-serif text-2xl italic text-forest sm:text-3xl">Discover. Experience. Connect. Unwind.</p>
+    <div class="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+      <a href={journeysHref} class="vy-btn !w-auto">Explore Journeys</a>
+      <a
+        href="#experiences"
+        class="inline-flex min-h-[3.25rem] items-center justify-center rounded-full border border-forest/30 px-7 font-semibold text-forest transition-colors hover:border-terracotta hover:text-terracotta-dark"
+      >
+        Discover Our Experiences
+      </a>
+    </div>
+  </PageHeader>
 
-  <section class="py-16 md:py-24">
-    <div class="mx-auto max-w-5xl space-y-8 px-5 sm:px-8">
-      {
-        experiences.map((e) => (
-          <article id={e.id} class="vy-card scroll-mt-24 p-7 sm:p-10">
-            <div class="grid gap-6 md:grid-cols-[1.3fr_1fr] md:gap-10">
-              <div>
-                <p class="vy-eyebrow">{e.lead}</p>
-                <h2 class="mt-3 text-3xl font-semibold sm:text-4xl">{e.title}</h2>
-                <p class="mt-4 text-pine">{e.body}</p>
-                <a
-                  href={`${journeysHref}${journeysHref.startsWith("/journeys") ? `?type=${e.type}` : ""}`}
-                  class="mt-6 inline-block font-semibold text-terracotta underline decoration-terracotta/40 underline-offset-4 hover:text-terracotta-dark"
-                >
-                  See matching journeys &rarr;
-                </a>
-              </div>
-              <ul class="space-y-3 self-center">
-                {e.points.map((p) => (
-                  <li class="flex gap-3 text-pine">
-                    <span class="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-terracotta" aria-hidden="true" />
-                    <span>{p}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </article>
-        ))
-      }
+  <div class="mx-auto max-w-6xl px-5 pt-12 sm:px-8 md:pt-16">
+    <Image
+      src={heroImg}
+      alt="A mixed group of travellers sharing tea and snacks and chatting on a garden lawn outside a plantation homestay"
+      widths={[640, 960, 1280, 1600]}
+      sizes="(min-width: 1152px) 72rem, 100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="aspect-[16/9] w-full rounded-[1.75rem] border border-stone-border object-cover shadow-[0_24px_50px_-28px_rgba(30,63,50,0.55)] md:aspect-[2/1]"
+    />
+  </div>
+
+  <!-- B. Six experience categories -->
+  <section id="experiences" class="scroll-mt-20 py-16 md:py-24">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="vy-eyebrow">What You Can Enjoy</p>
+        <h2 class="mt-4 text-3xl font-semibold sm:text-4xl md:text-5xl">Six Ways to Enjoy a Journey</h2>
+        <p class="mt-5 text-pine">
+          These are the kinds of experiences we may curate, depending on the destination and the final itinerary. Not every
+          experience features on every trip.
+        </p>
+      </div>
+
+      <ul class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          categories.map((c, i) => (
+            <li>
+              <article class="vy-card group flex h-full flex-col overflow-hidden transition-shadow duration-300 hover:shadow-[0_22px_44px_-26px_rgba(30,63,50,0.45)]">
+                <div class="relative overflow-hidden">
+                  <Image
+                    src={c.image}
+                    alt={c.alt}
+                    widths={[360, 540, 720, 960]}
+                    sizes="(min-width: 1024px) 24rem, (min-width: 640px) 50vw, 100vw"
+                    loading="lazy"
+                    class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <span
+                    class="absolute left-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-sand/95 font-serif text-lg font-semibold text-terracotta ring-1 ring-stone-border"
+                    aria-hidden="true"
+                  >
+                    {i + 1}
+                  </span>
+                </div>
+                <div class="flex flex-1 flex-col p-6 sm:p-7">
+                  <span class="block h-0.5 w-10 rounded-full bg-terracotta" aria-hidden="true"></span>
+                  <h3 class="mt-4 text-2xl font-semibold">{c.title}</h3>
+                  <p class="mt-3 text-pine">{c.body}</p>
+                </div>
+              </article>
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="mx-auto mt-10 max-w-2xl text-center text-sm text-pine">
+        Experience categories are examples of what we may curate, not promises that every activity is part of every journey.
+        Activities, arrangements and partners are confirmed per journey.
+      </p>
     </div>
   </section>
 
-  <section class="border-t border-stone-border/70 bg-white/40 px-5 py-16 text-center sm:px-8">
-    <h2 class="text-3xl font-semibold sm:text-4xl">Something else in mind?</h2>
-    <p class="mx-auto mt-4 max-w-xl text-pine">Every journey can be shaped. Tell us what you are imagining.</p>
-    <a href={pageHref("contact", "/#inquiry")} class="vy-btn mt-8 !w-auto">Start a conversation</a>
+  <!-- C. A balanced day -->
+  <section class="border-y border-stone-border/70 bg-white/40 py-16 md:py-24">
+    <div class="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+      <div class="lg:sticky lg:top-28 lg:self-start">
+        <p class="vy-eyebrow">A Balanced Holiday</p>
+        <h2 class="mt-4 text-3xl font-semibold sm:text-4xl md:text-5xl">A Day That Has Just the Right Balance.</h2>
+        <p class="mt-5 text-[1.05rem] leading-relaxed text-pine">
+          Our aim is to balance meaningful experiences with comfortable personal time: enough to look forward to, never
+          so much that you feel rushed.
+        </p>
+        <p class="mt-6 inline-flex items-center gap-2 rounded-full border border-stone-border bg-sand px-4 py-1.5 text-sm font-semibold text-forest">
+          <span class="h-2 w-2 rounded-full bg-terracotta" aria-hidden="true"></span>
+          An illustrative day, not a fixed itinerary
+        </p>
+      </div>
+
+      <ol class="relative space-y-5 border-l-2 border-stone-border pl-8 sm:pl-10">
+        {
+          day.map((d) => (
+            <li class="relative">
+              <span
+                class="absolute -left-[2.45rem] top-5 h-4 w-4 rounded-full border-[3px] border-sand bg-terracotta ring-1 ring-terracotta/40 sm:-left-[2.95rem]"
+                aria-hidden="true"
+              />
+              <div class="vy-card p-5 transition-transform duration-300 hover:-translate-y-0.5 sm:p-6">
+                <p class="vy-eyebrow !text-[0.72rem]">{d.time}</p>
+                <p class="mt-1.5 text-[1.02rem] text-forest">{d.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- D. Dedicated host -->
+  <section class="bg-forest py-16 md:py-24" aria-labelledby="host-title">
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+      <Image
+        src={hostImg}
+        alt="A ViharYatra host chatting with a small group of travellers in front of a plantation homestay"
+        widths={[480, 720, 960]}
+        sizes="(min-width: 1024px) 28rem, 100vw"
+        loading="lazy"
+        class="mx-auto aspect-[4/3] w-full max-w-xl rounded-[1.5rem] border border-sand/20 object-cover lg:aspect-[4/5]"
+      />
+      <div>
+        <p class="vy-eyebrow !text-[#F0C48F]">Your Trip Host</p>
+        <h2 id="host-title" class="mt-4 text-3xl font-semibold !text-sand sm:text-4xl md:text-5xl">
+          A Host Who Brings Every Journey Together.
+        </h2>
+        <p class="mt-5 text-[1.05rem] leading-relaxed text-[#C5D3C9]">
+          Every ViharYatra journey comes with a dedicated trip host who accompanies the group throughout the journey.
+        </p>
+        <p class="mt-4 leading-relaxed text-[#C5D3C9]">
+          From helping everyone settle in and coordinating the day's experiences to bringing people together over shared
+          activities, our host helps make the journey smooth, welcoming and enjoyable.
+        </p>
+        <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+          {
+            hostPoints.map((p) => (
+              <li class="flex gap-3 rounded-[1.25rem] border border-sand/15 bg-sand/5 p-4 text-sand">
+                <svg viewBox="0 0 24 24" class="mt-0.5 h-5 w-5 shrink-0 text-terracotta" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12.5l4.5 4.5L19 7.5" />
+                </svg>
+                <span>{p}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- E. FAQs -->
+  <section class="py-16 md:py-24">
+    <div class="mx-auto max-w-3xl px-5 sm:px-8">
+      <div class="text-center">
+        <p class="vy-eyebrow">Questions</p>
+        <h2 class="mt-4 text-3xl font-semibold sm:text-4xl md:text-5xl">Good to Know</h2>
+      </div>
+      <div class="mt-10 space-y-4">
+        {
+          faqs.map((f) => (
+            <details class="vy-card group p-0 open:shadow-[0_18px_36px_-26px_rgba(30,63,50,0.4)]">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 rounded-[1.25rem] px-6 py-5 text-left font-serif text-xl font-semibold text-forest sm:text-2xl [&::-webkit-details-marker]:hidden">
+                <span>{f.q}</span>
+                <svg viewBox="0 0 24 24" class="h-5 w-5 shrink-0 text-terracotta transition-transform duration-300 group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </summary>
+              <p class="px-6 pb-6 text-pine">{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- F. Final CTA -->
+  <section class="border-t border-stone-border/70 bg-white/40 px-5 py-16 text-center sm:px-8 md:py-24">
+    <div class="mx-auto max-w-2xl">
+      <h2 class="text-3xl font-semibold sm:text-4xl md:text-5xl">Your Kind of Holiday Starts With What You Love.</h2>
+      <p class="mt-5 text-[1.05rem] leading-relaxed text-pine">
+        Whether you enjoy nature, food, creativity, local culture or simply sharing good moments with people, we create
+        journeys with experiences worth looking forward to.
+      </p>
+      <div class="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+        <a href={journeysHref} class="vy-btn !w-auto">Explore Journeys</a>
+        <a
+          href={planHref}
+          class="inline-flex min-h-[3.25rem] items-center justify-center rounded-full border border-forest/30 px-7 font-semibold text-forest transition-colors hover:border-terracotta hover:text-terracotta-dark"
+        >
+          Plan Your Getaway
+        </a>
+      </div>
+    </div>
   </section>
 </BaseLayout>

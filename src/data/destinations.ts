@@ -58,8 +58,8 @@ export const firstJourney = {
   slug: "chikmagalur",
   title: "The Coffee Country Escape",
   location: "Chikmagalur, Karnataka",
-  badge: "First Journey in Planning",
-  status: "Itinerary Under Development",
+  badge: "Featured Escape",
+  status: "Details Coming Soon",
   description:
     "Discover the charm of coffee country through beautiful plantations, comfortable stays, regional food, local experiences and scenic surroundings.",
   planning:
@@ -172,9 +172,12 @@ export const hostedExperience = {
 };
 
 export const destinationNote =
-  "Destinations shown are part of our future travel inspiration collection. Journey itineraries, stays, activities, departure dates and pricing will be published after planning and arrangements are finalised.";
+  "Destinations shown are part of our future travel inspiration collection and photographs are for illustrative purposes only. Journey itineraries, stays, activities, departure dates and pricing will be published after planning and arrangements are finalised.";
 
-/** Options for the interest form: the first journey, every idea, plus an open choice. */
+export const disclaimer =
+  "Destination photographs are illustrative and represent the character of each location. Actual accommodation and experiences will be shared once individual journeys are finalised.";
+
+  /** Options for the interest form: the first journey, every idea, plus an open choice. */
 export const interestDestinationOptions: string[] = [
   firstJourney.name,
   ...futureDestinations.map((d) => d.name),
